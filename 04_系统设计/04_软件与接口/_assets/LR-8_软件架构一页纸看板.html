@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LR-8 软件架构一页纸看板</title>
+<style>
+  :root{--navy:#1F3864;--blue:#2E5C9A;--teal:#1F7A6E;--light:#EEF3FA;--grey:#F5F6F8;--line:#C9D3E0;--ink:#1F2733;--sub:#5B6675;--red:#B0362C;--amber:#9A6B12}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff;padding:24px;max-width:1180px;margin:auto;font-size:13px;line-height:1.5}
+  h1{font-size:21px;color:var(--navy);font-weight:600}
+  h2{font-size:14px;color:var(--blue);font-weight:600;border-left:4px solid var(--blue);padding-left:8px;margin:18px 0 8px}
+  .sub{color:var(--sub);font-size:12px;margin-top:4px}
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:14px 0}
+  .kpi{background:var(--light);border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+  .kpi .n{font-size:18px;color:var(--teal);font-weight:600;display:block}
+  .kpi .l{font-size:11px;color:var(--sub)}
+  table{width:100%;border-collapse:collapse;margin:6px 0;font-size:12px}
+  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:var(--blue);color:#fff;font-weight:600}
+  tr:nth-child(even) td{background:var(--grey)}
+  .star{color:var(--teal);font-weight:600}
+  .layer{display:grid;grid-template-columns:130px 1fr;gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:4px}
+  .layer .tag{background:var(--navy);color:#fff;padding:8px;text-align:center;font-weight:600;font-size:12px}
+  .layer.core .tag{background:var(--teal)}
+  .layer .mods{padding:8px;background:var(--light)}
+  .layer .mods b{color:var(--navy)}
+  .layer.core .mods b{color:var(--teal)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .box{border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff}
+  .foot{margin-top:16px;padding:10px;background:#FBF3F3;border:1px solid #E6C9C6;border-radius:8px;color:var(--sub);font-size:11px}
+  .pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:600}
+  .p0{background:#FBE9E7;color:var(--red)} .p1{background:#FFF4D6;color:var(--amber)} .p2{background:#E8F2EE;color:var(--teal)}
+  @media print{body{padding:0}.kpis{break-inside:avoid}}
+</style>
+</head>
+<body><div style="background:#fff7e6;border:1px solid #ffa940;color:#613400;padding:10px 14px;margin:10px;font-size:13px;line-height:1.6">⚠️ 免责声明与 AIGC 标识：本资料由 AI 辅助生成（AIGC），为 LR-8 扫地机器人概念的设计目标、计划安排或公开信息整理，不是量产验证、测试结论、认证文件、财务数据或法律意见。内部商业数字已脱敏；文中第三方品牌与产品仅作公开信息对标，与相关权利人无关联、授权或背书。转载或商用前请自行核验并遵守原权利人条款，如涉侵权请联系维护者删除。</div>
+  <h1>LR-8 扫地机器人 · 软件架构一页纸看板</h1>
+  <div class="sub">雷达管"我在哪"，视觉管"我面前是什么" · 一号工程：OTA 可靠性 · 数据截止 2026-12 · 配套《LR-8软件设计说明.md》《LR-8_软件设计规格表.xlsx》</div>
+
+  <div class="kpis">
+    <div class="kpi"><span class="n">6 层</span><span class="l">软件架构</span></div>
+    <div class="kpi"><span class="n">≥90%</span><span class="l">避障成功率</span></div>
+    <div class="kpi"><span class="n">95%</span><span class="l">避障内部目标</span></div>
+    <div class="kpi"><span class="n">A/B</span><span class="l">OTA 分区回滚</span></div>
+    <div class="kpi"><span class="n">24h</span><span class="l">CRA 漏洞预警</span></div>
+    <div class="kpi"><span class="n">端侧</span><span class="l">隐私默认</span></div>
+  </div>
+
+  <h2>六层架构（★ 差异化核心）</h2>
+  <div class="layer"><div class="tag">L6 交互与安全</div><div class="mods"><b>App/语音/小程序</b> · EN 18031 安全 · 隐私/CRA 响应 ｜ 仅 OTA 分发/遥测/漏洞通知，不做云端建图</div></div>
+  <div class="layer"><div class="tag">L5 应用服务</div><div class="mods"><b>清洁策略引擎</b> · 基站联动/养护 · <b>OTA/诊断/日志</b> ｜ 一号工程 + 黑匣子 + 维护透明</div></div>
+  <div class="layer core"><div class="tag">L4 决策规划 ★</div><div class="mods"><b>任务调度/状态机</b> · 全局+局部规划 · <b>语义避障决策</b> ｜ 状态超时看门狗防转圈；语义代价注入规划</div></div>
+  <div class="layer"><div class="tag">L3 定位建图</div><div class="mods"><b>雷达融合 SLAM</b> · 语义地图 · 多楼层/重定位 ｜ 因子图紧耦合；重定位期避障在线；地图加密持久化</div></div>
+  <div class="layer core"><div class="tag">L2 感知融合 ★</div><div class="mods"><b>dToF点云/里程计</b> · 双目RGB+3D ToF · <b>端侧VLM语义分割</b> ｜ 前融合几何+后融合语义；低置信度降级不关闭</div></div>
+  <div class="layer"><div class="tag">L1 硬件抽象</div><div class="mods"><b>雷达/视觉/IMU</b> · 电机/风机/水泵 · 电池/基站/悬崖 ｜ 统一 IDL 屏蔽双源；传感器健康看门狗</div></div>
+
+  <div class="cols">
+    <div>
+      <h2>三大设计约束（来自实证）</h2>
+      <div class="box">
+        <table>
+          <tr><th>约束</th><th>证据</th><th>软件对策</th></tr>
+          <tr><td>OTA 翻车</td><td>石头 V02.57.88 悬崖/导航错误；追觅原地转圈/地图画错</td><td>A/B+灰度+自动回滚+回归门槛</td></tr>
+          <tr><td>重定位避障失效</td><td>RTINGS：重新定位时避障基本不工作</td><td>低置信度回退纯几何，避障不停摆</td></tr>
+          <tr><td>网络安全强制</td><td>EN 18031（2025-08 强制）；CRA 24h 预警</td><td>安全链贯穿 L1–L6，非单点模块</td></tr>
+        </table>
+      </div>
+      <h2>横切安全链</h2>
+      <div class="box">安全启动 → 固件验签 → 通信加密(TLS1.3/AES-256) → 身份鉴权 → 漏洞响应(24h+CVE+SBOM) → 审计日志</div>
+    </div>
+    <div>
+      <h2>三阶段里程碑</h2>
+      <div class="box">
+        <table>
+          <tr><th>阶段</th><th>软件交付</th></tr>
+          <tr><td><span class="pill p0">P0 0–3月</span></td><td>A/B分区+灰度+回滚；24物体+重定位回归；黑匣子；稳定版通道；禁默认密码+签名启动</td></tr>
+          <tr><td><span class="pill p1">P1 3–9月</span></td><td>端侧VLM语义避障+降级；语义地图+多楼层；状态机防转圈；清洁策略；基站联动+维护透明</td></tr>
+          <tr><td><span class="pill p2">P2 9–15月</span></td><td>CRA漏洞响应+SBOM；GDPR导出/删除；养护策略；防缠绕接口；电池兼容接口预留</td></tr>
+        </table>
+      </div>
+      <h2>技术栈</h2>
+      <div class="box">RTOS（控制域，硬实时）+ Linux（AI 域）双域隔离 · 自研轻量 IPC（IDL 版本化）· C++/NPU INT8 · 因子图 SLAM · Gazebo/Isaac 仿真 + HIL</div>
+    </div>
+  </div>
+
+  <div class="foot">口径提醒：本看板为基于公开调研与 LR-8 硬件方案的推断性设计，避障 ≥90%、返修 &lt;3% 等为内部目标非已验证能力；合规建议（EN 18031/CRA/GDPR/PSTI）不构成法律意见，需法务与认证机构复核。AIGC 辅助生成，侵权联系删除。</div>
+</body>
+</html>

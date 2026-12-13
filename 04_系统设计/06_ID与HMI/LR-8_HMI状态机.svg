@@ -1,0 +1,32 @@
+<svg viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+<!-- ⚠️ 免责声明与 AIGC 标识：本资料由 AI 辅助生成（AIGC），为 LR-8 扫地机器人概念的设计目标、计划安排或公开信息整理，不是量产验证、测试结论、认证文件、财务数据或法律意见。内部商业数字已脱敏；文中第三方品牌与产品仅作公开信息对标，与相关权利人无关联、授权或背书。转载或商用前请自行核验并遵守原权利人条款，如涉侵权请联系维护者删除。 -->
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#7f8c8d"/></marker></defs>
+<text x="20" y="22" font-size="14" font-weight="bold" fill="#1F4E79">LR-8 交互状态机（灯语颜色标注）</text>
+<!-- 节点 -->
+<g font-size="11" text-anchor="middle">
+ <rect x="270" y="40" width="140" height="42" rx="8" fill="#f7f6f2" stroke="#85929e" stroke-width="1.5"/><text x="340" y="58" font-weight="bold">待机 IDLE</text><text x="340" y="73" font-size="9" fill="#7f8c8d">柔白常亮</text>
+ <rect x="40" y="130" width="140" height="42" rx="8" fill="#e8f4fd" stroke="#3498db" stroke-width="1.5"/><text x="110" y="148" font-weight="bold">清扫 CLEANING</text><text x="110" y="163" font-size="9" fill="#2980b9">冷蓝常亮</text>
+ <rect x="40" y="215" width="140" height="42" rx="8" fill="#e8f4fd" stroke="#3498db" stroke-width="1.5"/><text x="110" y="233" font-weight="bold">暂停 PAUSED</text><text x="110" y="248" font-size="9" fill="#2980b9">冷蓝快闪</text>
+ <rect x="270" y="215" width="140" height="42" rx="8" fill="#fef5e7" stroke="#e67e22" stroke-width="1.5"/><text x="340" y="233" font-weight="bold">回充 RETURNING</text><text x="340" y="248" font-size="9" fill="#d35400">暖橙呼吸</text>
+ <rect x="500" y="215" width="140" height="42" rx="8" fill="#fef5e7" stroke="#e67e22" stroke-width="1.5"/><text x="570" y="233" font-weight="bold">充电 CHARGING</text><text x="570" y="248" font-size="9" fill="#d35400">橙→白</text>
+ <rect x="500" y="40" width="140" height="42" rx="8" fill="#fdedec" stroke="#c0392b" stroke-width="1.5"/><text x="570" y="58" font-weight="bold">故障 FAULT</text><text x="570" y="73" font-size="9" fill="#c0392b">红色快闪</text>
+ <rect x="270" y="290" width="140" height="38" rx="8" fill="#e8f8f5" stroke="#1abc9c" stroke-width="1.5"/><text x="340" y="306" font-weight="bold">配网 PAIRING</text><text x="340" y="320" font-size="9" fill="#16a085">青色呼吸</text>
+</g>
+<!-- 连线 -->
+<g stroke="#7f8c8d" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+ <line x1="300" y1="82" x2="160" y2="130"/>
+ <line x1="110" y1="172" x2="110" y2="215"/>
+ <line x1="180" y1="236" x2="270" y2="236"/>
+ <line x1="410" y1="236" x2="500" y2="236"/>
+ <line x1="570" y1="215" x2="400" y2="82"/>
+ <line x1="270" y1="170" x2="290" y2="82" stroke-dasharray="4 3"/>
+ <line x1="500" y1="70" x2="410" y2="70"/>
+ <line x1="340" y1="290" x2="340" y2="257" stroke-dasharray="4 3"/>
+</g>
+<g font-size="9" fill="#606f7b">
+ <text x="205" y="100">短按启动</text><text x="118" y="195">短按暂停</text><text x="195" y="228">长按回充</text>
+ <text x="440" y="228">到桩</text><text x="480" y="140">充满回待机</text><text x="285" y="125">配网成功</text>
+ <text x="435" y="62">故障</text><text x="348" y="278">青灯</text>
+</g>
+<text x="20" y="333" font-size="9" fill="#95a5a6">注：状态机为交互意图示意；勿扰/静音/硬关为叠加态，见工作簿「状态机」Sheet。</text>
+</svg>

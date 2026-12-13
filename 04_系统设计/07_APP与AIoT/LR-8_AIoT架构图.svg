@@ -1,0 +1,46 @@
+<svg viewBox="0 0 680 360" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+<!-- ⚠️ 免责声明与 AIGC 标识：本资料由 AI 辅助生成（AIGC），为 LR-8 扫地机器人概念的设计目标、计划安排或公开信息整理，不是量产验证、测试结论、认证文件、财务数据或法律意见。内部商业数字已脱敏；文中第三方品牌与产品仅作公开信息对标，与相关权利人无关联、授权或背书。转载或商用前请自行核验并遵守原权利人条款，如涉侵权请联系维护者删除。 -->
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#85929e"/></marker></defs>
+<text x="20" y="22" font-size="14" font-weight="bold" fill="#1F4E79">LR-8 云-边-端 AIoT 架构</text>
+<!-- 端 -->
+<rect x="20" y="45" width="190" height="285" rx="10" fill="#eef7ee" stroke="#70AD47" stroke-width="1.5"/>
+<text x="115" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#4d7c0f">端 Device（本地实时）</text>
+<g font-size="10" fill="#1f2937">
+ <rect x="35" y="82" width="160" height="34" rx="5" fill="#fff" stroke="#c8d0d8"/><text x="115" y="97" text-anchor="middle" font-weight="bold">MR536 主控（双域）</text><text x="115" y="110" text-anchor="middle" font-size="8" fill="#6b7280">1kHz 控制闭环</text>
+ <rect x="35" y="124" width="160" height="34" rx="5" fill="#fff" stroke="#c8d0d8"/><text x="115" y="139" text-anchor="middle" font-weight="bold">端侧 VLM</text><text x="115" y="152" text-anchor="middle" font-size="8" fill="#6b7280">语义分区/障碍识别·断网可用</text>
+ <rect x="35" y="166" width="160" height="34" rx="5" fill="#fff" stroke="#c8d0d8"/><text x="115" y="181" text-anchor="middle" font-weight="bold">感知模组</text><text x="115" y="194" text-anchor="middle" font-size="8" fill="#6b7280">dToF+双目+3D ToF</text>
+ <rect x="35" y="208" width="160" height="34" rx="5" fill="#fff" stroke="#c8d0d8"/><text x="115" y="223" text-anchor="middle" font-weight="bold">本地加密地图</text><text x="115" y="236" text-anchor="middle" font-size="8" fill="#6b7280">AES-256</text>
+ <rect x="35" y="250" width="160" height="34" rx="5" fill="#fff" stroke="#c8d0d8"/><text x="115" y="265" text-anchor="middle" font-weight="bold">隐私控制台</text><text x="115" y="278" text-anchor="middle" font-size="8" fill="#6b7280">硬静音·状态点</text>
+ <rect x="35" y="292" width="160" height="28" rx="5" fill="#fff" stroke="#c8d0d8"/><text x="115" y="310" text-anchor="middle" font-weight="bold">OTA A/B 分区</text>
+</g>
+<!-- 边 -->
+<rect x="245" y="45" width="170" height="285" rx="10" fill="#fef5e7" stroke="#e67e22" stroke-width="1.5"/>
+<text x="330" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">边 Edge（家庭局域网）</text>
+<g font-size="10" fill="#1f2937">
+ <rect x="260" y="90" width="140" height="46" rx="5" fill="#fff" stroke="#e5c07b"/><text x="330" y="108" text-anchor="middle" font-weight="bold">家庭路由/网关</text><text x="330" y="124" text-anchor="middle" font-size="8" fill="#6b7280">局域网 MQTT 低延迟</text>
+ <rect x="260" y="150" width="140" height="46" rx="5" fill="#fff" stroke="#e5c07b"/><text x="330" y="168" text-anchor="middle" font-weight="bold">断网降级</text><text x="330" y="184" text-anchor="middle" font-size="8" fill="#6b7280">核心清扫不依赖云</text>
+ <rect x="260" y="210" width="140" height="46" rx="5" fill="#fff" stroke="#e5c07b"/><text x="330" y="228" text-anchor="middle" font-weight="bold">指令直连</text><text x="330" y="244" text-anchor="middle" font-size="8" fill="#6b7280">200ms 内确认</text>
+ <rect x="260" y="270" width="140" height="46" rx="5" fill="#fff" stroke="#e5c07b"/><text x="330" y="288" text-anchor="middle" font-weight="bold">本地缓存</text><text x="330" y="304" text-anchor="middle" font-size="8" fill="#6b7280">离线任务表/遥测补传</text>
+</g>
+<!-- 云 -->
+<rect x="450" y="45" width="210" height="285" rx="10" fill="#e8f4fd" stroke="#3498db" stroke-width="1.5"/>
+<text x="555" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d6fa5">云 Cloud（AIoT 平台）</text>
+<g font-size="10" fill="#1f2937">
+ <rect x="465" y="82" width="180" height="34" rx="5" fill="#fff" stroke="#a8d0ef"/><text x="555" y="97" text-anchor="middle" font-weight="bold">账号/设备/权限</text><text x="555" y="110" text-anchor="middle" font-size="8" fill="#6b7280">OAuth2·家庭共享</text>
+ <rect x="465" y="124" width="180" height="34" rx="5" fill="#fff" stroke="#a8d0ef"/><text x="555" y="139" text-anchor="middle" font-weight="bold">规则引擎</text><text x="555" y="152" text-anchor="middle" font-size="8" fill="#6b7280">场景自动化 IFTTT</text>
+ <rect x="465" y="166" width="180" height="34" rx="5" fill="#fff" stroke="#a8d0ef"/><text x="555" y="181" text-anchor="middle" font-weight="bold">AI 服务</text><text x="555" y="194" text-anchor="middle" font-size="8" fill="#6b7280">习惯学习·故障预判</text>
+ <rect x="465" y="208" width="180" height="34" rx="5" fill="#fff" stroke="#a8d0ef"/><text x="555" y="223" text-anchor="middle" font-weight="bold">OTA 服务</text><text x="555" y="236" text-anchor="middle" font-size="8" fill="#6b7280">灰度·签名·回滚</text>
+ <rect x="465" y="250" width="180" height="34" rx="5" fill="#fff" stroke="#a8d0ef"/><text x="555" y="265" text-anchor="middle" font-weight="bold">生态网关</text><text x="555" y="278" text-anchor="middle" font-size="8" fill="#6b7280">Matter/Assistant/HA</text>
+ <rect x="465" y="292" width="180" height="28" rx="5" fill="#fff" stroke="#a8d0ef"/><text x="555" y="310" text-anchor="middle" font-weight="bold">脱敏遥测·统计</text>
+</g>
+<!-- 连接 -->
+<g stroke="#85929e" stroke-width="1.5" fill="none" marker-end="url(#ar)">
+ <line x1="210" y1="180" x2="245" y2="180"/>
+ <line x1="415" y1="180" x2="450" y2="180"/>
+</g>
+<g stroke="#85929e" stroke-width="1.2" fill="none" marker-end="url(#ar)" stroke-dasharray="4 3">
+ <line x1="450" y1="240" x2="415" y2="240"/>
+ <line x1="245" y1="240" x2="210" y2="240"/>
+</g>
+<text x="340" y="348" text-anchor="middle" font-size="9" fill="#6b7280">实线：指令上行　虚线：增强下发 / 降级回退　视觉特征不出端，仅语义标签上云</text>
+</svg>

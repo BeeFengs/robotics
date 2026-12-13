@@ -1,0 +1,121 @@
+// ⚠️ 免责声明与 AIGC 标识：本资料由 AI 辅助生成（AIGC），为 LR-8 扫地机器人概念的设计目标、计划安排或公开信息整理，不是量产验证、测试结论、认证文件、财务数据或法律意见。内部商业数字已脱敏；文中第三方品牌与产品仅作公开信息对标，与相关权利人无关联、授权或背书。转载或商用前请自行核验并遵守原权利人条款，如涉侵权请联系维护者删除。
+// LR-8 扫地机器人 · 模块接口 IDL (proto3)
+// 对应《LR-8软件设计说明.md》§10 接口契约
+// 统一规则：所有消息带 Header（topic/version/seq/timestamp_ns/source）；字段只增不删、向后兼容
+syntax = "proto3";
+package lr8;
+
+// ============ 主题常量（与 include/lr8_idl.h、src/lr8_idl.py 对齐）============
+// 说明：以字符串常量给出，proto 中不做枚举以避免跨语言值漂移
+// sensor.scan / sensor.frame / perception.obstacles / localization.pose /
+// plan.cmd_vel / app.map_data / ota.status /
+// perception.obstacles.degraded  ← 低置信度/重定位态兜底主题
+
+// ============ 统一消息头 ============
+message Header {
+  string topic = 1;          // 主题名，如 perception.obstacles
+  uint32 version = 2;        // IDL 版本，如 2
+  uint64 seq = 3;            // 递增序列号，用于丢包检测
+  uint64 timestamp_ns = 4;   // 单调递增时间戳（ns）
+  string source = 5;         // 发布者模块，如 l2_perception
+  bytes trace_id = 6;        // 链路追踪 ID（隐私脱敏，不含图像）
+}
+
+// ============ L1 → L2/L3 ============
+// sensor.scan · v1 · 10–20Hz
+message ScanMsg {
+  Header header = 1;
+  repeated float ranges = 2;      // 极坐标距离（m）
+  float angle_min = 3;
+  float angle_increment = 4;
+  float range_max = 5;
+}
+
+// sensor.frame · v1 · 30Hz
+message FrameMsg {
+  Header header = 1;
+  uint32 width = 2;
+  uint32 height = 3;
+  bytes rgb_jpeg = 4;             // 端侧处理后即丢弃，不上云、不落盘
+  bytes depth = 5;                // 深度帧（对齐后）
+  uint64 capture_ts_ns = 6;       // 硬件触发时间戳，用于时间同步
+}
+
+// ============ L2 → L4 ============
+enum ObstacleClass {
+  UNKNOWN = 0;
+  CABLE = 1;
+  SHOE = 2;
+  PET_WASTE = 3;
+  FURNITURE = 4;
+  THIN_CARPET = 5;   // 可跨越
+  CLIFF = 6;         // 禁止通行
+}
+
+// perception.obstacles · v2 · 10Hz
+message ObstaclesMsg {
+  Header header = 1;
+  repeated Obstacle obstacles = 2;
+  bool degraded = 3;              // true=低置信度/重定位态，已回退纯几何避障
+  float pose_confidence = 4;      // 定位置信度 <0.6 触发降级
+}
+
+message Obstacle {
+  ObstacleClass cls = 1;
+  float confidence = 2;           // VLM 置信度 <0.6 → 触发 degraded
+  float distance_m = 3;
+  float bearing_rad = 4;
+  bool crossable = 5;             // 决策：可跨越/需绕行
+  float cost = 6;                 // 注入规划器的软约束代价
+}
+
+// ============ L3 → L4 ============
+// localization.pose · v1 · 100Hz
+message PoseMsg {
+  Header header = 1;
+  float x = 2;
+  float y = 3;
+  float theta = 4;
+  uint32 floor_id = 5;
+  enum LocQuality { GOOD = 0; DEGRADED = 1; LOST = 2; }
+  LocQuality quality = 6;
+}
+
+// ============ L4 → L1 ============
+// plan.cmd_vel · v1 · 50Hz
+message CmdVelMsg {
+  Header header = 1;
+  float linear = 2;               // m/s
+  float angular = 3;              // rad/s
+  enum Mode { AUTO = 0; AVOID = 1; RELOCATE = 2; RECOVERY = 3; STOP = 4; }
+  Mode mode = 5;
+  uint64 deadline_ns = 6;         // 指令过期时间，超时 L1 停机（防转圈）
+}
+
+// ============ L3 → L6 ============
+// app.map_data · v2 · 按需（脱敏）
+message MapDataMsg {
+  Header header = 1;
+  uint32 floor_id = 2;
+  bytes map_npz = 3;              // 脱敏语义地图，不含原始图像/人脸
+  repeated Room rooms = 4;
+}
+
+message Room {
+  uint32 id = 1;
+  string label = 2;               // kitchen / bedroom / living_room
+  string floor_type = 3;          // hard_wood / carpet / tile
+  bool no_mop = 4;                // 地暖房禁水
+}
+
+// ============ L5 → L6 ============
+// ota.status · v1 · 事件驱动
+message OtaStatusMsg {
+  Header header = 1;
+  string version = 2;
+  enum Phase { IDLE = 0; DOWNLOADING = 1; VERIFYING = 2; STAGED = 3; ROLLBACK = 4; APPLIED = 5; }
+  Phase phase = 5;
+  string slot = 6;                // active slot: A / B
+  uint32 rollback_count = 7;      // 连续回滚计数
+  float canary_ratio = 8;         // 灰度比例 0.01–1.0
+}

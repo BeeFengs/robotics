@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 470" width="100%" role="img">
+<!-- ⚠️ 免责声明与 AIGC 标识：本资料由 AI 辅助生成（AIGC），为 LR-8 扫地机器人概念的设计目标、计划安排或公开信息整理，不是量产验证、测试结论、认证文件、财务数据或法律意见。内部商业数字已脱敏；文中第三方品牌与产品仅作公开信息对标，与相关权利人无关联、授权或背书。转载或商用前请自行核验并遵守原权利人条款，如涉侵权请联系维护者删除。 -->
+  <title>LR-8 品质门禁与检验链流程图</title>
+  <desc>从来料检验到出货的五道品质门禁，含 IQC、IPQC、FQC、OQC、ORT 及 8D 客诉闭环。</desc>
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    .t{font-family:"Microsoft YaHei",sans-serif;font-size:14px;fill:var(--foreground)}
+    .ts{font-family:"Microsoft YaHei",sans-serif;font-size:12px;fill:var(--muted-foreground)}
+    .th{font-family:"Microsoft YaHei",sans-serif;font-size:14px;font-weight:500;fill:var(--foreground)}
+    .box{fill:var(--secondary);stroke:var(--border);stroke-width:0.5}
+    .arr{stroke:var(--muted-foreground);stroke-width:1.5;fill:none;marker-end:url(#arrowhead)}
+  </style>
+
+  <text class="th" x="40" y="30">五道品质门禁 G0–G4</text>
+  <text class="ts" x="40" y="50">研发验证回答"设计对不对"，量产质控回答"每一台做得对不对"</text>
+
+  <g class="c-blue">
+    <rect class="box" x="40" y="66" width="110" height="50" rx="8" fill="var(--node-bg)" stroke="var(--node-border)"/>
+    <text class="th" x="95" y="86" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">G0 设计冻结</text>
+    <text class="ts" x="95" y="103" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">研发→试产</text>
+  </g>
+  <g class="c-blue">
+    <rect class="box" x="172" y="66" width="110" height="50" rx="8" fill="var(--node-bg)" stroke="var(--node-border)"/>
+    <text class="th" x="227" y="86" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">G1 试产放行</text>
+    <text class="ts" x="227" y="103" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">试产→小批</text>
+  </g>
+  <g class="c-blue">
+    <rect class="box" x="304" y="66" width="110" height="50" rx="8" fill="var(--node-bg)" stroke="var(--node-border)"/>
+    <text class="th" x="359" y="86" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">G2 量产放行</text>
+    <text class="ts" x="359" y="103" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">小批→量产</text>
+  </g>
+  <g class="c-blue">
+    <rect class="box" x="436" y="66" width="110" height="50" rx="8" fill="var(--node-bg)" stroke="var(--node-border)"/>
+    <text class="th" x="491" y="86" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">G3 出货放行</text>
+    <text class="ts" x="491" y="103" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">批次→出货</text>
+  </g>
+  <g class="c-blue">
+    <rect class="box" x="568" y="66" width="88" height="50" rx="8" fill="var(--node-bg)" stroke="var(--node-border)"/>
+    <text class="th" x="612" y="86" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">G4 持续</text>
+    <text class="ts" x="612" y="103" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">季度评审</text>
+  </g>
+
+  <line class="arr" x1="150" y1="91" x2="172" y2="91"/>
+  <line class="arr" x1="282" y1="91" x2="304" y2="91"/>
+  <line class="arr" x1="414" y1="91" x2="436" y2="91"/>
+  <line class="arr" x1="546" y1="91" x2="568" y2="91"/>
+
+  <text class="th" x="40" y="158">量产检验链</text>
+
+  <g class="c-teal">
+    <rect class="box" x="40" y="172" width="110" height="56" rx="8" fill="var(--node-bg)" stroke="var(--node-border)"/>
+    <text class="th" x="95" y="192" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">IQC 来料</text>
+    <text class="ts" x="95" y="210" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">18 项 / AQL</text>
+  </g>
+  <g class="c-teal">
+    <rect class="box" x="172" y="172" width="110" height="56" rx="8" fill="var(--node-bg)" stroke="var(--node-border)"/>
+    <text class="th" x="227" y="192" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">IPQC 制程</text>
+    <text class="ts" x="227" y="210" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">14 项 / 巡检</text>
+  </g>
+  <g class="c-teal">
+    <rect class="box" x="304" y="172" width="110" height="56" rx="8" fill="var(--node-bg)" stroke="var(--node-border)"/>
+    <text class="th" x="359" y="192" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">EOL 产线</text>
+    <text class="ts" x="359" y="210" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">16 项 / 9 站</text>
+  </g>
+  <g class="c-teal">
+    <rect class="box" x="436" y="172" width="110" height="56" rx="8" fill="var(--node-bg)" stroke="var(--node-border)"/>
+    <text class="th" x="491" y="192" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">FQC 成品</text>
+    <text class="ts" x="491" y="210" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">22 项 / 安全</text>
+  </g>
+  <g class="c-teal">
+    <rect class="box" x="568" y="172" width="88" height="56" rx="8" fill="var(--node-bg)" stroke="var(--node-border)"/>
+    <text class="th" x="612" y="192" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">OQC 出货</text>
+    <text class="ts" x="612" y="210" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">12 项</text>
+  </g>
+
+  <line class="arr" x1="150" y1="200" x2="172" y2="200"/>
+  <line class="arr" x1="282" y1="200" x2="304" y2="200"/>
+  <line class="arr" x1="414" y1="200" x2="436" y2="200"/>
+  <line class="arr" x1="546" y1="200" x2="568" y2="200"/>
+
+  <text class="th" x="40" y="270">量产抽检与闭环</text>
+
+  <g class="c-amber">
+    <rect class="box" x="40" y="284" width="180" height="56" rx="8" fill="var(--node-bg)" stroke="var(--node-border)"/>
+    <text class="th" x="130" y="304" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">ORT 可靠性抽检</text>
+    <text class="ts" x="130" y="322" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">9 项 / 每批次 + 每季度</text>
+  </g>
+  <g class="c-amber">
+    <rect class="box" x="250" y="284" width="180" height="56" rx="8" fill="var(--node-bg)" stroke="var(--node-border)"/>
+    <text class="th" x="340" y="304" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">KPI 监控</text>
+    <text class="ts" x="340" y="322" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">10 项 / FPY·DPPM·RMA</text>
+  </g>
+  <g class="c-coral">
+    <rect class="box" x="460" y="172" width="196" height="56" rx="8" fill="var(--node-bg)" stroke="var(--node-border)"/>
+    <text class="th" x="558" y="192" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">8D 客诉闭环</text>
+    <text class="ts" x="558" y="210" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">D0–D8 / 24h–30d</text>
+  </g>
+
+  <line class="arr" x1="612" y1="228" x2="612" y2="266" stroke-dasharray="4 3"/>
+  <line class="arr" x1="612" y1="266" x2="524" y2="266" stroke-dasharray="4 3"/>
+  <line class="arr" x1="524" y1="266" x2="524" y2="228"/>
+  <text class="ts" x="470" y="262">异常触发</text>
+
+  <g class="c-gray">
+    <rect class="box" x="40" y="290" width="600" height="150" rx="12" fill="var(--node-bg)" stroke="var(--node-border)"/>
+    <text class="th" x="60" y="316" fill="var(--node-text)">关键判定口径（设计目标，需实测确认）</text>
+    <text class="ts" x="60" y="342" fill="var(--node-text-sub)">· 尺寸：≤79mm / φ350±2mm / 越障≥3.6cm / 爬坡≥10°</text>
+    <text class="ts" x="60" y="362" fill="var(--node-text-sub)">· 安全：EN 60825-1 Class 1 激光 / LVD / UL 1017 / IEC 62133 / UN38.3</text>
+    <text class="ts" x="60" y="382" fill="var(--node-text-sub)">· KPI：FPY≥95% / DPPM≤3000 / 90天RMA≤1.5% / ORT通过率100%</text>
+    <text class="ts" x="60" y="402" fill="var(--node-text-sub)">· AQL：GB/T 2828.1 一般检验水平 II；小批全检，量产批按样本量抽检</text>
+    <text class="ts" x="60" y="422" text-anchor="start" dominant-baseline="central" fill="var(--node-text-sub)">· 边界：本文为规划方案，非量产验证报告；尺寸/节拍/KPI 需样机与产线实测确认</text>
+  </g>
+</svg>

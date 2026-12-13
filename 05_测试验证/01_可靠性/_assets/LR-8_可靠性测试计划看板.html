@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>LR-8 可靠性测试计划看板</title>
+<style>
+:root {
+  --bg:#f6f8fb; --card:#ffffff; --ink:#1f2937; --muted:#6b7280; --line:#d1d5db;
+  --navy:#2F5597; --blue:#4472C4; --light:#D9E2F3; --amber:#a16207;
+}
+* { box-sizing:border-box; }
+body { margin:0; padding:28px; background:var(--bg); color:var(--ink); font-family:"Microsoft YaHei",system-ui,sans-serif; }
+.wrap { max-width:1180px; margin:0 auto; }
+header { background:var(--navy); color:#fff; padding:22px 26px; border-radius:14px; }
+header h1 { margin:0 0 6px; font-size:26px; }
+header p { margin:0; opacity:.92; font-size:14px; }
+.kpis { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin:18px 0; }
+.kpi { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+.kpi .n { font-size:30px; font-weight:700; color:var(--navy); }
+.kpi .l { font-size:13px; color:var(--muted); }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px; }
+.card h2 { margin:0 0 12px; font-size:17px; color:var(--navy); }
+.full { grid-column:1/-1; }
+.bar-row { display:flex; align-items:center; gap:10px; margin:9px 0; }
+.bar-label { width:36px; font-weight:700; }
+.bar-track { flex:1; height:14px; background:#e5e7eb; border-radius:8px; overflow:hidden; }
+.bar-fill { height:100%; border-radius:8px; }
+.s-ev { background:#C0504D; } .s-dv { background:#4472C4; } .s-pv { background:#4CAF50; }
+.bar-val { width:26px; text-align:right; font-weight:700; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th,td { border-bottom:1px solid var(--line); padding:7px 6px; text-align:left; vertical-align:top; }
+th { color:var(--muted); font-weight:600; }
+ul { margin:0; padding-left:18px; font-size:13px; line-height:1.55; }
+li { margin-bottom:9px; }
+.mini { color:var(--muted); font-size:12px; }
+.tcards { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.tcard { background:var(--light); border-radius:10px; padding:12px; }
+.tcard .tval { font-size:20px; font-weight:700; color:var(--navy); }
+.tcard .tval small { font-size:12px; font-weight:400; }
+.tcard .tname { font-size:12px; color:var(--ink); margin-top:4px; }
+/* 甘特 */
+.gantt { font-size:12px; }
+.ghead { display:flex; align-items:center; margin-bottom:6px; }
+.ghead .glabel { font-weight:700; color:var(--muted); }
+.gtrack { display:grid; grid-template-columns:repeat(18,1fr); gap:2px; flex:1; position:relative; }
+.wk { text-align:center; color:var(--muted); font-size:11px; }
+.wkhead { display:flex; margin-left:190px; margin-bottom:4px; }
+.wkhead .gtrack { position:relative; }
+.grow { display:flex; align-items:center; min-height:22px; }
+.glabel { width:190px; flex-shrink:0; padding-right:10px; }
+.gsub { display:block; color:var(--muted); font-size:10px; }
+.ms { color:#a16207; font-weight:700; }
+.gcell { height:14px; background:#eef1f6; border-radius:3px; }
+.gcell.on.evt { background:#C0504D; } .gcell.on.dvt { background:#4472C4; } .gcell.on.pvt { background:#4CAF50; }
+.msmark { position:absolute; top:-3px; width:9px; height:9px; background:#FFC000; border:1px solid #a16207; transform:translateX(-50%) rotate(45deg); border-radius:2px; }
+.legend { display:flex; gap:16px; font-size:12px; margin-top:10px; color:var(--muted); }
+.legend i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:5px; vertical-align:-2px; }
+.disc { margin-top:18px; padding:12px 16px; background:#fff8e1; border-left:4px solid var(--amber); border-radius:8px; font-size:12px; color:#6b4f00; }
+@media print { body { background:#fff; padding:0; } header,.card,.kpi { border-radius:0; } .grid { display:block; } }
+</style>
+</head>
+<body><div style="background:#fff7e6;border:1px solid #ffa940;color:#613400;padding:10px 14px;margin:10px;font-size:13px;line-height:1.6">⚠️ 免责声明与 AIGC 标识：本资料由 AI 辅助生成（AIGC），为 LR-8 扫地机器人概念的设计目标、计划安排或公开信息整理，不是量产验证、测试结论、认证文件、财务数据或法律意见。内部商业数字已脱敏；文中第三方品牌与产品仅作公开信息对标，与相关权利人无关联、授权或背书。转载或商用前请自行核验并遵守原权利人条款，如涉侵权请联系维护者删除。</div>
+<div class="wrap">
+<header>
+  <h1>LR-8 可靠性测试计划看板</h1>
+  <p>v0.1（EVT/DVT/PVT 规划） ｜ 编制 2026-12-12 ｜ 状态：未执行（计划与排期，不是测试报告）｜ 排期 W1 2026-12-21 → W18 2027-04-25</p>
+</header>
+<div class="kpis">
+  <div class="kpi"><div class="n">62</div><div class="l">可靠性用例</div></div>
+  <div class="kpi"><div class="n">19</div><div class="l">高优先级用例</div></div>
+  <div class="kpi"><div class="n">11</div><div class="l">可靠性目标</div></div>
+  <div class="kpi"><div class="n">15</div><div class="l">排期任务</div></div>
+  <div class="kpi"><div class="n">4</div><div class="l">里程碑</div></div>
+</div>
+<div class="grid">
+  <div>
+    <div class="card">
+      <h2>可靠性目标（Top 6）</h2>
+      <div class="tcards"><div class="tcard"><div class="tval">≥ 5000<small> h</small></div><div class="tname">整机 MTBF（平均无故障时间）</div></div>
+<div class="tcard"><div class="tval">≤ 30<small> min</small></div><div class="tname">MTTR（平均修复时间，模块级）</div></div>
+<div class="tcard"><div class="tval">≥ 99.4<small> %</small></div><div class="tname">固有可用度 A = MTBF/(MTBF+MTTR)</div></div>
+<div class="tcard"><div class="tval">5 年 / 2000<small> 工作小时</small></div><div class="tname">设计寿命</div></div>
+<div class="tcard"><div class="tval">≥ 500<small> 次</small></div><div class="tname">电池循环寿命（容量保持 ≥80%）</div></div>
+<div class="tcard"><div class="tval">≤ 5000<small> ppm</small></div><div class="tname">早期失效率（PVT/90 天）</div></div></div>
+    </div>
+    <div class="card">
+      <h2>阶段用例分布（复合阶段重复计入）</h2>
+      <div class="bar-row"><span class="bar-label">EVT</span><div class="bar-track"><div class="bar-fill s-ev" style="width:5.5%"></div></div><span class="bar-val">3</span></div>
+<div class="bar-row"><span class="bar-label">DVT</span><div class="bar-track"><div class="bar-fill s-dv" style="width:100.0%"></div></div><span class="bar-val">55</span></div>
+<div class="bar-row"><span class="bar-label">PV</span><div class="bar-track"><div class="bar-fill s-pv" style="width:9.1%"></div></div><span class="bar-val">5</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <h2>测试域覆盖</h2>
+      <table><thead><tr><th>测试域</th><th>用例数</th><th>占比</th></tr></thead><tbody><tr><td>机械可靠性</td><td>13</td><td>21.0%</td></tr>
+<tr><td>环境可靠性</td><td>11</td><td>17.7%</td></tr>
+<tr><td>寿命耐久</td><td>7</td><td>11.3%</td></tr>
+<tr><td>电气抗扰</td><td>6</td><td>9.7%</td></tr>
+<tr><td>电池可靠性</td><td>6</td><td>9.7%</td></tr>
+<tr><td>软件可靠性</td><td>6</td><td>9.7%</td></tr>
+<tr><td>可靠性增长与统计</td><td>5</td><td>8.1%</td></tr>
+<tr><td>结构机构耐久</td><td>4</td><td>6.5%</td></tr>
+<tr><td>EMC 可靠性</td><td>3</td><td>4.8%</td></tr>
+<tr><td>电池循环寿命</td><td>1</td><td>1.6%</td></tr></tbody></table>
+    </div>
+    <div class="card">
+      <h2>重点风险（Top 5）</h2>
+      <ul><li><b>R01</b> 早期失效率超标（供应链批次差异）<br><span class="mini">关联 REL-REL-05, REL-LIFE-01 ｜ 状态 开放</span></li>
+<li><b>R02</b> 电池高温循环衰减/热失控<br><span class="mini">关联 REL-BATT-01/02/04/05 ｜ 状态 监控</span></li>
+<li><b>R03</b> 毛发缠绕导致停机差评<br><span class="mini">关联 REL-STRUCT-01 ｜ 状态 监控</span></li>
+<li><b>R04</b> 79mm 超薄散热导致高温降频<br><span class="mini">关联 REL-ENV-01, REL-LIFE-02 ｜ 状态 开放</span></li>
+<li><b>R05</b> OTA 断电导致变砖<br><span class="mini">关联 REL-SW-04, REL-SW-05 ｜ 状态 监控</span></li></ul>
+    </div>
+  </div>
+  <div class="card full">
+    <h2>排期甘特（W1–W18，◆ 为里程碑）</h2>
+    <div class="wkhead"><div class="gtrack"><div class="wk">1</div><div class="wk">2</div><div class="wk">3</div><div class="wk">4</div><div class="wk">5</div><div class="wk">6</div><div class="wk">7</div><div class="wk">8</div><div class="wk">9</div><div class="wk">10</div><div class="wk">11</div><div class="wk">12</div><div class="wk">13</div><div class="wk">14</div><div class="wk">15</div><div class="wk">16</div><div class="wk">17</div><div class="wk">18</div><div class="msmark" style="left:8.33%" title="M1 可靠性目标冻结"></div><div class="msmark" style="left:25.00%" title="M2 EVT 门禁"></div><div class="msmark" style="left:69.44%" title="M3 DVT 门禁"></div><div class="msmark" style="left:97.22%" title="M4 量产放行"></div></div></div>
+    <div class="gantt"><div class="grow"><div class="glabel">可靠性目标冻结与 DFMEA<span class="gsub">EVT <span class="ms">M1 目标冻结</span></span></div><div class="gtrack"><div class="gcell on evt" title="W1"></div><div class="gcell on evt" title="W2"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div></div></div>
+<div class="grow"><div class="glabel">MTBF 预计报告（IEC 61709）<span class="gsub">EVT</span></div><div class="gtrack"><div class="gcell"></div><div class="gcell on evt" title="W2"></div><div class="gcell on evt" title="W3"></div><div class="gcell on evt" title="W4"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div></div></div>
+<div class="grow"><div class="glabel">EVT 样机可靠性摸底（ESD/温升/结构）<span class="gsub">EVT <span class="ms">M2 EVT 门禁</span></span></div><div class="gtrack"><div class="gcell"></div><div class="gcell"></div><div class="gcell on evt" title="W3"></div><div class="gcell on evt" title="W4"></div><div class="gcell on evt" title="W5"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div></div></div>
+<div class="grow"><div class="glabel">环境可靠性（高低温/温循/湿热）<span class="gsub">DVT</span></div><div class="gtrack"><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell on dvt" title="W6"></div><div class="gcell on dvt" title="W7"></div><div class="gcell on dvt" title="W8"></div><div class="gcell on dvt" title="W9"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div></div></div>
+<div class="grow"><div class="glabel">机械可靠性（跌落/振动/冲击）<span class="gsub">DVT</span></div><div class="gtrack"><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell on dvt" title="W7"></div><div class="gcell on dvt" title="W8"></div><div class="gcell on dvt" title="W9"></div><div class="gcell on dvt" title="W10"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div></div></div>
+<div class="grow"><div class="glabel">电气抗扰（ESD/EFT/浪涌/暂降）<span class="gsub">DVT</span></div><div class="gtrack"><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell on dvt" title="W8"></div><div class="gcell on dvt" title="W9"></div><div class="gcell on dvt" title="W10"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div></div></div>
+<div class="grow"><div class="glabel">电池可靠性（循环/滥用/过充过放）<span class="gsub">DVT</span></div><div class="gtrack"><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell on dvt" title="W6"></div><div class="gcell on dvt" title="W7"></div><div class="gcell on dvt" title="W8"></div><div class="gcell on dvt" title="W9"></div><div class="gcell on dvt" title="W10"></div><div class="gcell on dvt" title="W11"></div><div class="gcell on dvt" title="W12"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div></div></div>
+<div class="grow"><div class="glabel">软件长稳与双域隔离<span class="gsub">DVT</span></div><div class="gtrack"><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell on dvt" title="W9"></div><div class="gcell on dvt" title="W10"></div><div class="gcell on dvt" title="W11"></div><div class="gcell on dvt" title="W12"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div></div></div>
+<div class="grow"><div class="glabel">结构机构耐久（防缠绕/越障/爬坡/快拆）<span class="gsub">DVT</span></div><div class="gtrack"><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell on dvt" title="W10"></div><div class="gcell on dvt" title="W11"></div><div class="gcell on dvt" title="W12"></div><div class="gcell on dvt" title="W13"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div></div></div>
+<div class="grow"><div class="glabel">加速寿命试验 ALT（Arrhenius）<span class="gsub">DVT</span></div><div class="gtrack"><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell on dvt" title="W8"></div><div class="gcell on dvt" title="W9"></div><div class="gcell on dvt" title="W10"></div><div class="gcell on dvt" title="W11"></div><div class="gcell on dvt" title="W12"></div><div class="gcell on dvt" title="W13"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div></div></div>
+<div class="grow"><div class="glabel">EMC 预扫与整改<span class="gsub">DVT <span class="ms">M3 DVT 门禁</span></span></div><div class="gtrack"><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell on dvt" title="W11"></div><div class="gcell on dvt" title="W12"></div><div class="gcell on dvt" title="W13"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div></div></div>
+<div class="grow"><div class="glabel">PVT 老化与 ESS 筛选（30 台）<span class="gsub">PVT</span></div><div class="gtrack"><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell on pvt" title="W14"></div><div class="gcell on pvt" title="W15"></div><div class="gcell on pvt" title="W16"></div><div class="gcell"></div><div class="gcell"></div></div></div>
+<div class="grow"><div class="glabel">OTA 断电恢复与数据一致性<span class="gsub">PVT</span></div><div class="gtrack"><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell on pvt" title="W15"></div><div class="gcell on pvt" title="W16"></div><div class="gcell"></div><div class="gcell"></div></div></div>
+<div class="grow"><div class="glabel">Duane 可靠性增长收敛<span class="gsub">PVT</span></div><div class="gtrack"><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell on pvt" title="W14"></div><div class="gcell on pvt" title="W15"></div><div class="gcell on pvt" title="W16"></div><div class="gcell on pvt" title="W17"></div><div class="gcell"></div></div></div>
+<div class="grow"><div class="glabel">PVT 门禁与量产放行评审<span class="gsub">PVT <span class="ms">M4 量产放行</span></span></div><div class="gtrack"><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell"></div><div class="gcell on pvt" title="W18"></div></div></div></div>
+    <div class="legend">
+      <span><i style="background:#C0504D"></i>EVT</span>
+      <span><i style="background:#4472C4"></i>DVT</span>
+      <span><i style="background:#4CAF50"></i>PVT</span>
+      <span>里程碑：M1 目标冻结 → M2 EVT 门禁 → M3 DVT 门禁 → M4 量产放行</span>
+    </div>
+  </div>
+</div>
+<div class="disc">免责声明：本计划为基于公开调研与前期 LR-8 设计文档推导的可靠性测试规划，所有阈值/周期为设计目标或标准条款引用；不是实测报告，不构成法律或认证意见。MTBF 为预计/目标值，需样机、实验室与外场数据验证；认证结论须由具备资质的机构送测后确认。</div>
+</div>
+</body>
+</html>

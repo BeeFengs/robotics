@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>LR-8 ID设计看板</title><style>
+:root{--bg:#f5f7fa;--card:#fff;--navy:#1F4E79;--blue:#4472C4;--grey:#6b7280;--line:#e5e7eb;--red:#C00000;--gold:#c9a227}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:'Segoe UI','Microsoft YaHei',sans-serif;color:#1f2937;font-size:13px}
+.wrap{max-width:1240px;margin:0 auto;padding:18px}
+header{background:linear-gradient(120deg,#1F4E79,#4472C4);color:#fff;padding:20px 26px;border-radius:10px;margin-bottom:14px}
+header h1{margin:0;font-size:22px}header .sub{opacity:.85;margin-top:6px;font-size:12px}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 16px;min-width:130px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.kpi .n{font-size:19px;font-weight:700;color:var(--navy)}.kpi .l{font-size:11px;color:var(--grey);margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card h2{margin:0 0 10px;font-size:14px;color:var(--navy);border-left:4px solid var(--blue);padding-left:8px}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+th{background:#eef2f8;font-weight:600}tr:nth-child(even) td{background:#fafbfc}
+.two{display:flex;gap:14px;flex-wrap:wrap}.two > div{flex:1;min-width:300px}
+.rec{background:#e8f5e9;border:1px solid #b7dfb9;border-radius:7px;padding:10px 13px;font-size:12px;line-height:1.6}
+.cmfdot{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid #ccc;vertical-align:middle;margin-right:5px}
+.note{background:#fff4f4;border:1px solid #f3c0c0;color:#8b1a1a;padding:10px 13px;border-radius:7px;font-size:12px;line-height:1.6}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.sw{width:96px;text-align:center;font-size:11px;color:#555}
+.sw .b{height:38px;border-radius:6px;border:1px solid #ccc;margin-bottom:3px}
+</style></head><body><div style="background:#fff7e6;border:1px solid #ffa940;color:#613400;padding:10px 14px;margin:10px;font-size:13px;line-height:1.6">⚠️ 免责声明与 AIGC 标识：本资料由 AI 辅助生成（AIGC），为 LR-8 扫地机器人概念的设计目标、计划安排或公开信息整理，不是量产验证、测试结论、认证文件、财务数据或法律意见。内部商业数字已脱敏；文中第三方品牌与产品仅作公开信息对标，与相关权利人无关联、授权或背书。转载或商用前请自行核验并遵守原权利人条款，如涉侵权请联系维护者删除。</div><div class="wrap">
+<header><h1>LR-8 工业设计（ID）· 一页纸看板</h1><div class="sub">ID 工业设计（外观造型 + CMF + 人机交互） ｜ 主题：静默圆盘 · Quiet Disc ｜ 高端极简 / 家居隐形融合 ｜ 【定价·已脱敏】 成交（对位石头 Saros 20 大促价）</div></header>
+<div class="kpis">
+ <div class="kpi"><div class="n">静默圆盘</div><div class="l">选定方案 A</div></div>
+ <div class="kpi"><div class="n">φ350×79mm</div><div class="l">无雷达塔</div></div>
+ <div class="kpi"><div class="n">月光白+石墨灰</div><div class="l">主配色</div></div>
+ <div class="kpi"><div class="n">3 方案</div><div class="l">造型概念比选</div></div>
+ <div class="kpi"><div class="n">7 部位</div><div class="l">CMF 规格</div></div>
+ <div class="kpi"><div class="n">≈0</div><div class="l">ID 增量成本目标</div></div>
+</div>
+<div class="card"><h2>选定方案三视图（示意）</h2><div class="two"><div><svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+<defs>
+ <linearGradient id="topg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe4ea"/></linearGradient>
+ <linearGradient id="sideg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eceff3"/><stop offset="1" stop-color="#b9c0c9"/></linearGradient>
+</defs>
+<text x="20" y="22" font-size="14" font-weight="bold" fill="#1F4E79">方案 A 静默圆盘 · 三视图线稿（示意，按 φ350×79mm 比例）</text>
+<!-- 顶视图 -->
+<g transform="translate(150,150)">
+ <circle r="92" fill="url(#topg)" stroke="#85929e" stroke-width="2"/>
+ <circle r="78" fill="none" stroke="#c8d0d8" stroke-width="1" stroke-dasharray="4 3"/>
+ <!-- 前缘感知窗：底部一条弧 -->
+ <path d="M -62 58 A 92 92 0 0 0 62 58" fill="none" stroke="#2c3e50" stroke-width="7" stroke-linecap="round"/>
+ <path d="M -62 58 A 92 92 0 0 0 62 58" fill="none" stroke="#00b0f0" stroke-width="2" stroke-linecap="round"/>
+ <!-- 双目 -->
+ <circle cx="-22" cy="62" r="6" fill="#2c3e50"/><circle cx="22" cy="62" r="6" fill="#2c3e50"/>
+ <!-- 按键 -->
+ <circle cx="0" cy="-58" r="11" fill="none" stroke="#85929e" stroke-width="2"/><circle cx="0" cy="-58" r="3" fill="#85929e"/>
+ <!-- 装饰环 -->
+ <circle r="70" fill="none" stroke="#c9a227" stroke-width="1.2" opacity="0.7"/>
+ <text x="0" y="-105" text-anchor="middle" font-size="12" fill="#34495e">顶视图 TOP</text>
+ <text x="0" y="120" text-anchor="middle" font-size="10" fill="#7f8c8d">前缘嵌入感知窗 + 环形灯语</text>
+</g>
+<!-- 正视图 -->
+<g transform="translate(390,150)">
+ <path d="M -100 0 L -92 -16 A 100 30 0 0 1 92 -16 L 100 0 Z" fill="url(#sideg)" stroke="#85929e" stroke-width="2"/>
+ <path d="M -100 0 L 100 0 L 100 4 L -100 4 Z" fill="#4b5563" opacity="0.85"/>
+ <!-- 感知窗正视 -->
+ <rect x="-40" y="-13" width="80" height="9" rx="4" fill="#2c3e50"/>
+ <rect x="-40" y="-6" width="80" height="2.5" rx="1" fill="#00b0f0"/>
+ <circle cx="-18" cy="-9" r="2.6" fill="#5d6d7e"/><circle cx="18" cy="-9" r="2.6" fill="#5d6d7e"/>
+ <text x="0" y="-45" text-anchor="middle" font-size="12" fill="#34495e">正视图 FRONT</text>
+ <text x="0" y="30" text-anchor="middle" font-size="10" fill="#7f8c8d">79mm 高 · 无雷达塔</text>
+</g>
+<!-- 尺寸标注 -->
+<g stroke="#c0392b" fill="#c0392b" font-size="10">
+ <line x1="58" y1="242" x2="242" y2="242" stroke-width="1"/>
+ <line x1="58" y1="238" x2="58" y2="246" stroke-width="1"/><line x1="242" y1="238" x2="242" y2="246" stroke-width="1"/>
+ <text x="150" y="238" text-anchor="middle" stroke="none">φ350 mm</text>
+ <line x1="510" y1="134" x2="510" y2="154" stroke-width="1"/>
+ <text x="516" y="147" stroke="none">79 mm</text>
+</g>
+<text x="20" y="285" font-size="10" fill="#95a5a6">注：线稿为 ID 意图示意，非工程图；工程尺寸以结构设计方案 2D 图册为准。</text>
+</svg></div>
+<div>
+ <div class="rec"><b>方案 A · 静默圆盘 Quiet Disc</b><br>极简低矮圆盘，上壳整面高光弧面、无凸起；前缘一条嵌入式感知窗整合双目与 ToF，腰部一圈哑光软触收腰，底部深灰。<br><b>评分</b>：形态 23 / 成本 24 / 可行 24 / 差异 22。选它的理由：最贴合 79mm 无塔约束、家居融合度最高、模具最简单；识别度靠前脸灯语强化。</div>
+ <div style="margin-top:10px"><b>主色板</b><div class="swatches">
+  <div class="sw"><div class="b" style="background:#f7f6f2"></div>月光白<br>上壳</div>
+  <div class="sw"><div class="b" style="background:#4b5563"></div>石墨灰<br>腰部/基站</div>
+  <div class="sw"><div class="b" style="background:#2c3e50"></div>曜石黑<br>感知窗</div>
+  <div class="sw"><div class="b" style="background:#c9a227"></div>香槟金<br>点缀</div>
+ </div></div>
+</div></div></div>
+<div class="card"><h2>三方案比选</h2><table><tr><th>编号</th><th>名称</th><th>主题</th><th>形态描述</th><th>评分(形/本/行/差)</th><th>结论</th></tr><tr><td>A</td><td>静默圆盘 Quiet Disc</td><td>极简隐形</td><td>φ350 低矮圆盘，上壳整面高光弧面、无凸起；前缘一条嵌入式感知窗整合双目与 ToF，腰部一圈哑光软触收腰，底部深灰。</td><td>23/24/24/22</td><td>★ 推荐</td></tr><tr><td>B</td><td>双环叠影 Dual Halo</td><td>科技层次</td><td>上壳双层环：外圈高光、内圈哑光，中心微凹承接感知窗，形成双环视觉锤。</td><td>22/19/20/23</td><td></td></tr><tr><td>C</td><td>悬浮舷窗 Floating Port</td><td>未来舱感</td><td>上壳前部一片悬浮式玻璃舷窗罩住传感器，金属质感装饰环。</td><td>23/16/17/24</td><td></td></tr></table></div>
+<div class="card"><h2>竞品 ID 外观对标</h2><table><tr><th>品牌</th><th>机型</th><th>造型语言</th><th>配色</th><th>雷达塔</th><th>LR-8 借鉴/规避</th></tr><tr><td>石头 Roborock</td><td>Saros 20</td><td>一体化低矮圆盘、无塔</td><td>月岩白 / 黑</td><td>无（固态/嵌入式）</td><td>借鉴：无塔平顶；规避：与 Saros 高度相似的正面轮廓</td></tr><tr><td>追觅 Dreame</td><td>X50 Ultra</td><td>机械升降塔、辨识度强</td><td>白 / 银灰</td><td>有（可升降）</td><td>规避：机械塔（专利密集+BOM）；借鉴：双目前脸布局</td></tr><tr><td>科沃斯 ECOVACS</td><td>T90 Pro Omni</td><td>圆润厚体、基站一体</td><td>白 / 香槟金</td><td>有（激光塔）</td><td>借鉴：香槟金点缀、基站成套感；规避：95mm 超厚</td></tr><tr><td>iRobot</td><td>Roomba Combo</td><td>经典双圆盘、布艺质感</td><td>灰白 / 黑</td><td>无（纯视觉）</td><td>借鉴：单键与圆形符号；规避：无塔纯视觉避障弱项</td></tr></table></div>
+<div class="two">
+ <div class="card"><h2>选定方案关键特征</h2><table><tr><th>部位</th><th>设计特征</th><th>工程对齐</th></tr><tr><td>整体轮廓</td><td>φ350 圆、79mm 高，边缘大圆角 R 收边，视觉高度进一步压低</td><td>五层高度链不动；保持石头 Saros 20 同级纤薄</td></tr><tr><td>上壳</td><td>整面高光弧面，月光白为主；前缘一条嵌入式深色感知窗（双目+3D ToF+固态 dToF 三角整合）</td><td>感知模组嵌入上壳前缘，无旋转塔；窗口做光学透过与 IR 兼容</td></tr><tr><td>腰部收束</td><td>一圈哑光软触环带（深灰），兼作防撞与视觉分层</td><td>包胶/喷涂二选一：优先免喷涂材质本色收腰，省成本</td></tr><tr><td>底部</td><td>深灰耐脏底盘，锥形防缠主刷口与双旋转拖布位做对称开孔</td><td>对齐防缠绕与双拖布结构，开孔即外观元素</td></tr><tr><td>灯语</td><td>前缘感知窗下方一条环形 RGB 状态灯，电量/模式/故障用颜色与节奏表达</td><td>单灯带，BOM 增量最小；弱光不刺眼</td></tr><tr><td>提手/按键</td><td>上壳后缘隐藏式凹槽提手 + 单一实体电源/回充键</td><td>便于搬运；老人友好；按键寿命按结构耐久验证</td></tr></table></div>
+ <div class="card"><h2>CMF 规格</h2><table><tr><th>部位</th><th>颜色</th><th>材料</th><th>工艺</th><th>BOM/工艺影响</th></tr><tr><td>上壳主体</td><td>月光白 Moon White (近似 NCS S 0502-Y / RAL 9003 暖白)</td><td>PC/ABS 阻燃 V-0</td><td>免喷涂高光注塑（高光模具）</td><td>高光模具一次投入，单件成本≈0 增量；最省方案</td></tr><tr><td>腰部环带</td><td>石墨灰 Graphite (深灰)</td><td>TPE 软触 / 或同色 PC/ABS 哑光</td><td>哑光晒纹（皮纹）</td><td>优先同料哑光免包胶；TPE 包胶为可选升级项</td></tr><tr><td>感知窗</td><td>曜石黑 Obsidian (高透黑)</td><td>PC 光学片 / PMMA</td><td>镀膜+IRO 透过处理，丝印边框</td><td>需光学透过率验证；面积尽量小控成本</td></tr><tr><td>底盘</td><td>炭黑 Charcoal</td><td>PA/ABS</td><td>哑光深色</td><td>深色本色免喷涂</td></tr><tr><td>装饰环/Logo</td><td>香槟金 Champagne (点缀)</td><td>真空镀/烫金字</td><td>局部真空镀 (VM) 或镭雕</td><td>严格限 1 处小面积，避免镀膜成本；可降级为镭雕</td></tr><tr><td>基站外壳</td><td>月光白 + 石墨灰顶盖</td><td>PC/ABS</td><td>高光+哑光拼接</td><td>与主机共用白/灰色母，降低配色管理成本</td></tr><tr><td>状态灯</td><td>RGB 可变（默认柔白）</td><td>导光柱 + LED</td><td>隐藏式导光、漫射</td><td>单条灯带，BOM 增量可控</td></tr></table></div>
+</div>
+<div class="two">
+ <div class="card"><h2>人机交互与灯语</h2><table><tr><th>触点</th><th>交互方式</th><th>反馈</th><th>设计要点</th></tr><tr><td>实体按键</td><td>单一电源/回充键（上壳后缘）</td><td>按压 + 短震动/灯语</td><td>老人友好、戴手套可操作；键程清晰</td></tr><tr><td>状态灯语</td><td>前缘环形 RGB 灯带</td><td>颜色+呼吸/闪烁节奏</td><td>白=待机、蓝=清扫、橙=回充、红=故障；弱光柔和不刺眼</td></tr><tr><td>语音</td><td>端侧唤醒 + 语音播报（可选）</td><td>提示音 + 短播报</td><td>尊重隐私（本地优先），可静音</td></tr><tr><td>App</td><td>地图/分区/模式/耗材状态</td><td>手机推送</td><td>界面与 ID 极简语言一致；老人模式大字号</td></tr><tr><td>基站交互</td><td>顶盖开合 + 集尘/洗拖布指示</td><td>灯语 + App</td><td>免弯腰操作方向；耗材更换一步到位</td></tr></table></div>
+ <div class="card"><h2>设计验证计划</h2><table><tr><th>项目</th><th>判据</th><th>阶段</th></tr><tr><td>造型评审</td><td>选定方案在高端感/家居融合维度评分领先</td><td>P1 设计冻结前</td></tr><tr><td>用户偏好测试</td><td>月光白偏好率≥60%，前脸识别正确率≥70%</td><td>P1-P2</td></tr><tr><td>CMF 验证</td><td>高光无橘皮、哑光抗指纹、深色不显尘</td><td>P2 EVT</td></tr><tr><td>交互可用性</td><td>单键任务完成率≥95%，灯语含义识别≥80%</td><td>P2-P3</td></tr><tr><td>光学窗口验证</td><td>不影响双目/3D ToF/dToF 精度</td><td>P2 EVT</td></tr><tr><td>DFM 与成本</td><td>ID 增量成本≈0，BOM 仍≤【BOM成本红线·已脱敏】</td><td>P1 冻结门禁</td></tr></table></div>
+</div>
+<div class="card"><h2>交付物清单</h2><table><tr><th>编号</th><th>交付物</th><th>格式</th><th>状态</th></tr><tr><td>ID-01</td><td>设计任务书与竞品 ID 对标</td><td>xlsx/md</td><td>已完成</td></tr><tr><td>ID-02</td><td>三方案造型概念与评分</td><td>xlsx/md</td><td>已完成</td></tr><tr><td>ID-03</td><td>选定方案三视图线稿（示意）</td><td>svg/html</td><td>已完成</td></tr><tr><td>ID-04</td><td>CMF 规格表与色板</td><td>xlsx</td><td>待打样</td></tr><tr><td>ID-05</td><td>人机交互与灯语定义</td><td>xlsx/md</td><td>已完成</td></tr><tr><td>ID-06</td><td>油泥/3D 打印手板</td><td>实物</td><td>待启动</td></tr><tr><td>ID-07</td><td>外观 3D 数据（Keyshot/STEP）</td><td>3D 文件</td><td>待启动</td></tr><tr><td>ID-08</td><td>用户偏好与可用性测试报告</td><td>报告</td><td>待启动</td></tr><tr><td>ID-09</td><td>设计冻结签核单</td><td>签核单</td><td>待启动</td></tr></table></div>
+<div class="card"><h2>免责声明</h2><div class="note">ID 设计目标方案：造型/CMF/交互为设计意图，须经油泥模型、用户测试、DFM 与成本复核冻结。 本 ID 方案不构成量产验证或法律意见；金色点缀/软触包胶为可选项，量产前须经油泥模型、用户测试、DFM 与成本复核冻结。三视图为 ID 意图线稿，工程尺寸以结构设计方案 2D 图册为准。</div></div>
+</div></body></html>

@@ -1,0 +1,82 @@
+<svg viewBox="0 0 680 540" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<!-- ⚠️ 免责声明与 AIGC 标识：本资料由 AI 辅助生成（AIGC），为 LR-8 扫地机器人概念的设计目标、计划安排或公开信息整理，不是量产验证、测试结论、认证文件、财务数据或法律意见。内部商业数字已脱敏；文中第三方品牌与产品仅作公开信息对标，与相关权利人无关联、授权或背书。转载或商用前请自行核验并遵守原权利人条款，如涉侵权请联系维护者删除。 -->
+<title>MOT-04 电机驱动</title><desc>风机/主刷/驱动轮 BLDC 驱动与执行器接口</desc>
+<defs><marker id="ah4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+<text x="40" y="30" font-size="14" font-weight="600" fill="var(--foreground)">MOT-04 电机驱动</text>
+<text x="40" y="48" font-size="11" fill="var(--muted-foreground)">20kHz PWM / 电流采样 / 堵转保护；VMOT 独立电源岛</text>
+<line x1="40" y1="56" x2="640" y2="56" stroke="var(--border)" stroke-width="1"/>
+<rect x="45" y="78" width="140" height="62" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="53" y="94" font-size="11" font-weight="600" fill="var(--foreground)">U1</text>
+<text x="53" y="110" font-size="11" fill="var(--foreground)">主吸风机</text>
+<text x="53" y="126" font-size="11" fill="var(--muted-foreground)">三相 BLDC</text><line x1="115" y1="140" x2="115" y2="176" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+<rect x="45" y="176" width="140" height="46" rx="4" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<circle cx="53" cy="199" r="2.5" fill="var(--border)"/>
+<circle cx="177" cy="199" r="2.5" fill="var(--border)"/>
+<text x="61" y="194" font-size="11" font-weight="600" fill="var(--foreground)">J1</text>
+<text x="61" y="210" font-size="11" fill="var(--muted-foreground)">主吸风机 三相 U/V/W</text><line x1="45" y1="101" x2="35" y2="101" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+<rect x="195" y="78" width="140" height="62" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="203" y="94" font-size="11" font-weight="600" fill="var(--foreground)">U2</text>
+<text x="203" y="110" font-size="11" fill="var(--foreground)">主刷</text>
+<text x="203" y="126" font-size="11" fill="var(--muted-foreground)">三相 BLDC</text><line x1="265" y1="140" x2="265" y2="176" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+<rect x="195" y="176" width="140" height="46" rx="4" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<circle cx="203" cy="199" r="2.5" fill="var(--border)"/>
+<circle cx="327" cy="199" r="2.5" fill="var(--border)"/>
+<text x="211" y="194" font-size="11" font-weight="600" fill="var(--foreground)">J2</text>
+<text x="211" y="210" font-size="11" fill="var(--muted-foreground)">主刷 三相 U/V/W</text><line x1="195" y1="101" x2="185" y2="101" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+<rect x="345" y="78" width="140" height="62" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="353" y="94" font-size="11" font-weight="600" fill="var(--foreground)">U3</text>
+<text x="353" y="110" font-size="11" fill="var(--foreground)">左驱动轮</text>
+<text x="353" y="126" font-size="11" fill="var(--muted-foreground)">BLDC + 霍尔</text><line x1="415" y1="140" x2="415" y2="176" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+<rect x="345" y="176" width="140" height="46" rx="4" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<circle cx="353" cy="199" r="2.5" fill="var(--border)"/>
+<circle cx="477" cy="199" r="2.5" fill="var(--border)"/>
+<text x="361" y="194" font-size="11" font-weight="600" fill="var(--foreground)">J3</text>
+<text x="361" y="210" font-size="11" fill="var(--muted-foreground)">左驱动轮 三相 U/V/W</text><line x1="345" y1="101" x2="335" y2="101" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+<rect x="495" y="78" width="140" height="62" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="503" y="94" font-size="11" font-weight="600" fill="var(--foreground)">U4</text>
+<text x="503" y="110" font-size="11" fill="var(--foreground)">右驱动轮</text>
+<text x="503" y="126" font-size="11" fill="var(--muted-foreground)">BLDC + 霍尔</text><line x1="565" y1="140" x2="565" y2="176" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+<rect x="495" y="176" width="140" height="46" rx="4" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<circle cx="503" cy="199" r="2.5" fill="var(--border)"/>
+<circle cx="627" cy="199" r="2.5" fill="var(--border)"/>
+<text x="511" y="194" font-size="11" font-weight="600" fill="var(--foreground)">J4</text>
+<text x="511" y="210" font-size="11" fill="var(--muted-foreground)">右驱动轮 三相 U/V/W</text><line x1="495" y1="101" x2="485" y2="101" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+<line x1="35" y1="101" x2="35" y2="240" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+<text x="38" y="200" font-size="11" fill="var(--foreground)">VMOT</text>
+
+<text x="35" y="232" font-size="11" fill="var(--muted-foreground)">VMOT</text>
+
+<rect x="35" y="244" width="28" height="12" rx="2" fill="var(--card)" stroke="var(--muted-foreground)" stroke-width="1"/>
+<text x="35" y="238" font-size="11" fill="var(--foreground)">L2</text>
+<text x="67" y="254" font-size="11" fill="var(--muted-foreground)">LC 滤波</text>
+
+<rect x="200" y="250" width="150" height="50" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="208" y="266" font-size="11" font-weight="600" fill="var(--foreground)">U5</text>
+<text x="208" y="282" font-size="11" fill="var(--foreground)">电流采样</text>
+<text x="208" y="298" font-size="11" fill="var(--muted-foreground)">R_sense → ADC</text>
+<rect x="375" y="250" width="150" height="50" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="383" y="266" font-size="11" font-weight="600" fill="var(--foreground)">U6</text>
+<text x="383" y="282" font-size="11" fill="var(--foreground)">堵转比较器</text>
+<text x="383" y="298" font-size="11" fill="var(--muted-foreground)">硬件关断 → MCU</text>
+<rect x="45" y="322" width="150" height="50" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="53" y="338" font-size="11" font-weight="600" fill="var(--foreground)">U7</text>
+<text x="53" y="354" font-size="11" fill="var(--foreground)">H 桥</text>
+<text x="53" y="370" font-size="11" fill="var(--muted-foreground)">边刷 / 拖布</text>
+<rect x="220" y="322" width="150" height="50" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="228" y="338" font-size="11" font-weight="600" fill="var(--foreground)">U8</text>
+<text x="228" y="354" font-size="11" fill="var(--foreground)">MOS 低边</text>
+<text x="228" y="370" font-size="11" fill="var(--muted-foreground)">水泵 / 电磁阀</text>
+<rect x="395" y="322" width="190" height="50" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="403" y="338" font-size="11" font-weight="600" fill="var(--foreground)">U9</text>
+<text x="403" y="354" font-size="11" fill="var(--foreground)">栅极驱动</text>
+<text x="403" y="370" font-size="11" fill="var(--muted-foreground)">峰岹 / ROHM 类</text>
+<text x="45" y="392" font-size="11" fill="var(--muted-foreground)">PWM 20kHz（避开 audible）；主刷过载自动短时反转，联动防缠绕设计</text>
+
+<text x="45" y="410" font-size="11" fill="var(--muted-foreground)">驱动轮编码器 TIM 正交解码 → 1kHz 速度环；堵转超时转 RECOVERY（防原地转圈）</text>
+
+<text x="45" y="436" font-size="11" fill="var(--muted-foreground)">驱动 IC 候选：峰岹 / ROHM BD67871MWV-Z / 杰盛微 JSM27531（¥8–30）</text>
+
+<rect x="40" y="484" width="600" height="44" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="52" y="503" font-size="11" font-weight="600" fill="var(--foreground)">图号 LR8-MOT-04｜电机驱动｜v1.0 2026-12</text>
+<text x="52" y="520" font-size="11" fill="var(--muted-foreground)">非 1:1 工程图 · 模块级原理图框架 · 需 EDA 细化后投板</text>
+</svg>

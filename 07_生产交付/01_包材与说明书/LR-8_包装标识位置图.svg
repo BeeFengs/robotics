@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560">
+<!-- ⚠️ 免责声明与 AIGC 标识：本资料由 AI 辅助生成（AIGC），为 LR-8 扫地机器人概念的设计目标、计划安排或公开信息整理，不是量产验证、测试结论、认证文件、财务数据或法律意见。内部商业数字已脱敏；文中第三方品牌与产品仅作公开信息对标，与相关权利人无关联、授权或背书。转载或商用前请自行核验并遵守原权利人条款，如涉侵权请联系维护者删除。 -->
+  <title>LR-8 包装与产品标识位置图</title>
+  <desc>销售包装侧唛、机器人底部铭牌、基站背面铭牌与电池包标签的位置示意</desc>
+  <defs>
+    <style>
+      .t { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; fill: #1F2937; }
+      .h { font-size: 18px; font-weight: 700; fill: #1F4E78; }
+      .s { font-size: 12px; }
+      .m { font-size: 14px; font-weight: 600; }
+      .box { fill: #F8FAFC; stroke: #94A3B8; stroke-width: 1.5; rx: 8; }
+      .zone { fill: #E0F2FE; stroke: #4472C4; stroke-width: 1; rx: 4; }
+      .warn { fill: #FEE2E2; stroke: #DC2626; stroke-width: 1; rx: 4; }
+      .line { stroke: #64748B; stroke-width: 1; stroke-dasharray: 4 3; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="900" height="560" fill="#FFFFFF"/>
+  <text x="30" y="38" class="t h">LR-8 包装与产品标识位置图（v0.1 评审稿）</text>
+  <text x="30" y="60" class="t s">所有【待填】项须由法务、认证机构与实测数据回填；示意图不代表最终印刷尺寸。</text>
+
+  <text x="30" y="95" class="t m">A. 销售彩盒侧面侧唛</text>
+  <rect x="30" y="108" width="430" height="230" class="box"/>
+  <rect x="45" y="123" width="400" height="52" class="zone"/>
+  <text x="55" y="145" class="t s">产品名 / 型号 / SKU / EAN</text>
+  <text x="55" y="163" class="t s">LR-8 | LR8-BASE-01 | LR8-EU-DE-01</text>
+  <rect x="45" y="185" width="250" height="70" class="zone"/>
+  <text x="55" y="205" class="t s">净重 / 毛重 / 外箱尺寸</text>
+  <text x="55" y="223" class="t s">N.W. 【待实测】 / G.W. 【待实测】</text>
+  <text x="55" y="241" class="t s">LOT / MFG / 原产国</text>
+  <rect x="305" y="185" width="140" height="70" class="warn"/>
+  <text x="315" y="205" class="t s">EU RP / US RP</text>
+  <text x="315" y="223" class="t s">【法定信息待填】</text>
+  <text x="315" y="241" class="t s">GPSR / FCC</text>
+  <rect x="45" y="265" width="400" height="58" class="zone"/>
+  <text x="55" y="285" class="t s">[CE] [WEEE] [Li-ion] CLASS 1 LASER PRODUCT</text>
+  <text x="55" y="303" class="t s">[一维条码] [说明书 QR]  Read manual before use.</text>
+  <line x1="30" y1="360" x2="460" y2="360" class="line"/>
+
+  <text x="500" y="95" class="t m">B. 机器人底部铭牌</text>
+  <ellipse cx="690" cy="220" rx="145" ry="105" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="600" y="165" width="180" height="110" class="box"/>
+  <text x="612" y="185" class="t s">LR-8 | SN 【待填】</text>
+  <text x="612" y="203" class="t s">14.4V DC | 6400mAh</text>
+  <text x="612" y="221" class="t s">Li-ion NCM | 92.16Wh</text>
+  <text x="612" y="239" class="t s">CLASS 1 LASER PRODUCT</text>
+  <text x="612" y="257" class="t s">[CE] [FCC/SDoC] [UL*] [WEEE]</text>
+  <line x1="690" y1="325" x2="690" y2="345" class="line"/>
+  <text x="590" y="362" class="t s">* UL 标志仅在获证后使用</text>
+
+  <text x="30" y="400" class="t m">C. 基站背面铭牌</text>
+  <rect x="30" y="412" width="250" height="115" class="box"/>
+  <text x="42" y="432" class="t s">LR8-BASE-01 | SN 【待填】</text>
+  <text x="42" y="450" class="t s">Input 100–240V~ 50/60Hz</text>
+  <text x="42" y="468" class="t s">Output 20V DC 2.5A (50W)</text>
+  <text x="42" y="486" class="t s">Rated power 【待实测】</text>
+  <text x="42" y="504" class="t s">[CE] [FCC] [UL*] [WEEE] [DOE]</text>
+
+  <text x="310" y="400" class="t m">D. 电池包标签</text>
+  <rect x="310" y="412" width="250" height="115" class="box"/>
+  <text x="322" y="432" class="t s">LR8-BAT-01 | 14.4V | 6400mAh</text>
+  <text x="322" y="450" class="t s">Li-ion NCM | 92.16Wh | LOT 【待填】</text>
+  <rect x="322" y="460" width="46" height="46" fill="#FFFFFF" stroke="#1F2937" stroke-width="1"/>
+  <text x="326" y="490" class="t s">[QR]</text>
+  <text x="382" y="478" class="t s">[WEEE] [Li-ion]</text>
+  <text x="382" y="496" class="t s">Do not incinerate.</text>
+
+  <text x="590" y="400" class="t m">E. 说明书/合规单页</text>
+  <rect x="590" y="412" width="245" height="115" class="box"/>
+  <text x="602" y="432" class="t s">27 章 · 7 语种 · 安全/合规/回收</text>
+  <text x="602" y="450" class="t s">EN / DE / FR / IT / ES / en-US / zh-CN</text>
+  <text x="602" y="468" class="t s">CLASS 1 LASER PRODUCT</text>
+  <text x="602" y="486" class="t s">Do not dispose as household waste.</text>
+  <text x="602" y="504" class="t s">FCC / UL / DOE / GDPR / UK PSTI</text>
+</svg>

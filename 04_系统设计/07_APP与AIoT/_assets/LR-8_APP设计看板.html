@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>LR-8 APP设计看板</title><style>
+:root{--bg:#f5f7fa;--card:#fff;--navy:#1F4E79;--blue:#4472C4;--grey:#6b7280;--line:#e5e7eb;--red:#C00000}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:'Segoe UI','Microsoft YaHei',sans-serif;color:#1f2937;font-size:13px}
+.wrap{max-width:1300px;margin:0 auto;padding:18px}
+header{background:linear-gradient(120deg,#1F4E79,#4472C4);color:#fff;padding:20px 26px;border-radius:10px;margin-bottom:14px}
+header h1{margin:0;font-size:22px}header .sub{opacity:.85;margin-top:6px;font-size:12px}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 16px;min-width:105px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.kpi .n{font-size:20px;font-weight:700;color:var(--navy)}.kpi .l{font-size:11px;color:var(--grey);margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card h2{margin:0 0 10px;font-size:14px;color:var(--navy);border-left:4px solid var(--blue);padding-left:8px}
+table{border-collapse:collapse;width:100%;font-size:11px}th,td{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+th{background:#eef2f8;font-weight:600}tr:nth-child(even) td{background:#fafbfc}
+.two{display:flex;gap:14px;flex-wrap:wrap}.two>div{flex:1;min-width:340px}
+.note{background:#fff4f4;border:1px solid #f3c0c0;color:#8b1a1a;padding:10px 13px;border-radius:7px;font-size:12px;line-height:1.6}
+.p0{color:#fff;background:#C00000;padding:1px 6px;border-radius:3px}.p1{color:#fff;background:#ED7D31;padding:1px 6px;border-radius:3px}.p2{color:#fff;background:#70AD47;padding:1px 6px;border-radius:3px}
+.scroll{max-height:400px;overflow:auto}
+</style></head><body><div style="background:#fff7e6;border:1px solid #ffa940;color:#613400;padding:10px 14px;margin:10px;font-size:13px;line-height:1.6">⚠️ 免责声明与 AIGC 标识：本资料由 AI 辅助生成（AIGC），为 LR-8 扫地机器人概念的设计目标、计划安排或公开信息整理，不是量产验证、测试结论、认证文件、财务数据或法律意见。内部商业数字已脱敏；文中第三方品牌与产品仅作公开信息对标，与相关权利人无关联、授权或背书。转载或商用前请自行核验并遵守原权利人条款，如涉侵权请联系维护者删除。</div><div class="wrap">
+<header><h1>LR-8 APP / AIoT 设计 · 一页纸看板</h1><div class="sub">APP 设计 + AIoT 功能实现 ｜ LR Home（暂定） ｜ iOS 16+ / Android 10+，双端一致 ｜ 端侧优先、隐私可控、老人可用——把智能留在家里，把复杂藏在后台</div></header>
+<div class="kpis">
+ <div class="kpi"><div class="n">13</div><div class="l">页面节点</div></div>
+ <div class="kpi"><div class="n">16</div><div class="l">AIoT 功能</div></div>
+ <div class="kpi"><div class="n">8</div><div class="l">智能场景</div></div>
+ <div class="kpi"><div class="n">12</div><div class="l">API 接口</div></div>
+ <div class="kpi"><div class="n">3 层</div><div class="l">云-边-端</div></div>
+ <div class="kpi"><div class="n">0</div><div class="l">BOM 增量</div></div>
+</div>
+<div class="card"><h2>云-边-端 AIoT 架构</h2><svg viewBox="0 0 680 360" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#85929e"/></marker></defs>
+<text x="20" y="22" font-size="14" font-weight="bold" fill="#1F4E79">LR-8 云-边-端 AIoT 架构</text>
+<!-- 端 -->
+<rect x="20" y="45" width="190" height="285" rx="10" fill="#eef7ee" stroke="#70AD47" stroke-width="1.5"/>
+<text x="115" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#4d7c0f">端 Device（本地实时）</text>
+<g font-size="10" fill="#1f2937">
+ <rect x="35" y="82" width="160" height="34" rx="5" fill="#fff" stroke="#c8d0d8"/><text x="115" y="97" text-anchor="middle" font-weight="bold">MR536 主控（双域）</text><text x="115" y="110" text-anchor="middle" font-size="8" fill="#6b7280">1kHz 控制闭环</text>
+ <rect x="35" y="124" width="160" height="34" rx="5" fill="#fff" stroke="#c8d0d8"/><text x="115" y="139" text-anchor="middle" font-weight="bold">端侧 VLM</text><text x="115" y="152" text-anchor="middle" font-size="8" fill="#6b7280">语义分区/障碍识别·断网可用</text>
+ <rect x="35" y="166" width="160" height="34" rx="5" fill="#fff" stroke="#c8d0d8"/><text x="115" y="181" text-anchor="middle" font-weight="bold">感知模组</text><text x="115" y="194" text-anchor="middle" font-size="8" fill="#6b7280">dToF+双目+3D ToF</text>
+ <rect x="35" y="208" width="160" height="34" rx="5" fill="#fff" stroke="#c8d0d8"/><text x="115" y="223" text-anchor="middle" font-weight="bold">本地加密地图</text><text x="115" y="236" text-anchor="middle" font-size="8" fill="#6b7280">AES-256</text>
+ <rect x="35" y="250" width="160" height="34" rx="5" fill="#fff" stroke="#c8d0d8"/><text x="115" y="265" text-anchor="middle" font-weight="bold">隐私控制台</text><text x="115" y="278" text-anchor="middle" font-size="8" fill="#6b7280">硬静音·状态点</text>
+ <rect x="35" y="292" width="160" height="28" rx="5" fill="#fff" stroke="#c8d0d8"/><text x="115" y="310" text-anchor="middle" font-weight="bold">OTA A/B 分区</text>
+</g>
+<!-- 边 -->
+<rect x="245" y="45" width="170" height="285" rx="10" fill="#fef5e7" stroke="#e67e22" stroke-width="1.5"/>
+<text x="330" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">边 Edge（家庭局域网）</text>
+<g font-size="10" fill="#1f2937">
+ <rect x="260" y="90" width="140" height="46" rx="5" fill="#fff" stroke="#e5c07b"/><text x="330" y="108" text-anchor="middle" font-weight="bold">家庭路由/网关</text><text x="330" y="124" text-anchor="middle" font-size="8" fill="#6b7280">局域网 MQTT 低延迟</text>
+ <rect x="260" y="150" width="140" height="46" rx="5" fill="#fff" stroke="#e5c07b"/><text x="330" y="168" text-anchor="middle" font-weight="bold">断网降级</text><text x="330" y="184" text-anchor="middle" font-size="8" fill="#6b7280">核心清扫不依赖云</text>
+ <rect x="260" y="210" width="140" height="46" rx="5" fill="#fff" stroke="#e5c07b"/><text x="330" y="228" text-anchor="middle" font-weight="bold">指令直连</text><text x="330" y="244" text-anchor="middle" font-size="8" fill="#6b7280">200ms 内确认</text>
+ <rect x="260" y="270" width="140" height="46" rx="5" fill="#fff" stroke="#e5c07b"/><text x="330" y="288" text-anchor="middle" font-weight="bold">本地缓存</text><text x="330" y="304" text-anchor="middle" font-size="8" fill="#6b7280">离线任务表/遥测补传</text>
+</g>
+<!-- 云 -->
+<rect x="450" y="45" width="210" height="285" rx="10" fill="#e8f4fd" stroke="#3498db" stroke-width="1.5"/>
+<text x="555" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d6fa5">云 Cloud（AIoT 平台）</text>
+<g font-size="10" fill="#1f2937">
+ <rect x="465" y="82" width="180" height="34" rx="5" fill="#fff" stroke="#a8d0ef"/><text x="555" y="97" text-anchor="middle" font-weight="bold">账号/设备/权限</text><text x="555" y="110" text-anchor="middle" font-size="8" fill="#6b7280">OAuth2·家庭共享</text>
+ <rect x="465" y="124" width="180" height="34" rx="5" fill="#fff" stroke="#a8d0ef"/><text x="555" y="139" text-anchor="middle" font-weight="bold">规则引擎</text><text x="555" y="152" text-anchor="middle" font-size="8" fill="#6b7280">场景自动化 IFTTT</text>
+ <rect x="465" y="166" width="180" height="34" rx="5" fill="#fff" stroke="#a8d0ef"/><text x="555" y="181" text-anchor="middle" font-weight="bold">AI 服务</text><text x="555" y="194" text-anchor="middle" font-size="8" fill="#6b7280">习惯学习·故障预判</text>
+ <rect x="465" y="208" width="180" height="34" rx="5" fill="#fff" stroke="#a8d0ef"/><text x="555" y="223" text-anchor="middle" font-weight="bold">OTA 服务</text><text x="555" y="236" text-anchor="middle" font-size="8" fill="#6b7280">灰度·签名·回滚</text>
+ <rect x="465" y="250" width="180" height="34" rx="5" fill="#fff" stroke="#a8d0ef"/><text x="555" y="265" text-anchor="middle" font-weight="bold">生态网关</text><text x="555" y="278" text-anchor="middle" font-size="8" fill="#6b7280">Matter/Assistant/HA</text>
+ <rect x="465" y="292" width="180" height="28" rx="5" fill="#fff" stroke="#a8d0ef"/><text x="555" y="310" text-anchor="middle" font-weight="bold">脱敏遥测·统计</text>
+</g>
+<!-- 连接 -->
+<g stroke="#85929e" stroke-width="1.5" fill="none" marker-end="url(#ar)">
+ <line x1="210" y1="180" x2="245" y2="180"/>
+ <line x1="415" y1="180" x2="450" y2="180"/>
+</g>
+<g stroke="#85929e" stroke-width="1.2" fill="none" marker-end="url(#ar)" stroke-dasharray="4 3">
+ <line x1="450" y1="240" x2="415" y2="240"/>
+ <line x1="245" y1="240" x2="210" y2="240"/>
+</g>
+<text x="340" y="348" text-anchor="middle" font-size="9" fill="#6b7280">实线：指令上行　虚线：增强下发 / 降级回退　视觉特征不出端，仅语义标签上云</text>
+</svg></div>
+<div class="card"><h2>AIoT 功能清单（P0 必做 / P1 增强 / P2 生态）</h2><div class="scroll"><table><tr><th>ID</th><th>功能</th><th>类别</th><th>优先级</th><th>端/边/云</th><th>价值</th></tr><tr><td>AIoT-01</td><td>设备配网与绑定</td><td>连接</td><td><span class="p0">P0</span></td><td>端+云</td><td>开箱即用</td></tr><tr><td>AIoT-02</td><td>远程实时控制</td><td>控制</td><td><span class="p0">P0</span></td><td>端+云</td><td>随时随地控制</td></tr><tr><td>AIoT-03</td><td>实时地图与定位</td><td>状态</td><td><span class="p0">P0</span></td><td>端+云</td><td>可视化进度</td></tr><tr><td>AIoT-04</td><td>AI 语义分区</td><td>智能</td><td><span class="p1">P1</span></td><td>端</td><td>免手动命名</td></tr><tr><td>AIoT-05</td><td>习惯学习定时</td><td>智能</td><td><span class="p1">P1</span></td><td>云</td><td>主动服务</td></tr><tr><td>AIoT-06</td><td>场景自动化 IFTTT</td><td>联动</td><td><span class="p1">P1</span></td><td>云+端</td><td>千人千面</td></tr><tr><td>AIoT-07</td><td>智能家居生态联动</td><td>联动</td><td><span class="p2">P2</span></td><td>云+端</td><td>融入生态</td></tr><tr><td>AIoT-08</td><td>OTA 远程升级</td><td>运维</td><td><span class="p0">P0</span></td><td>端+云</td><td>持续进化且安全</td></tr><tr><td>AIoT-09</td><td>远程诊断与故障预判</td><td>运维</td><td><span class="p2">P2</span></td><td>端+云</td><td>降退货率</td></tr><tr><td>AIoT-10</td><td>耗材管理与复购</td><td>服务</td><td><span class="p1">P1</span></td><td>端+云</td><td>提升复购</td></tr><tr><td>AIoT-11</td><td>多设备/多楼层管理</td><td>管理</td><td><span class="p2">P2</span></td><td>云</td><td>大户型/多用户</td></tr><tr><td>AIoT-12</td><td>家庭共享与权限</td><td>管理</td><td><span class="p2">P2</span></td><td>云</td><td>全家共用</td></tr><tr><td>AIoT-13</td><td>能耗与清洁统计</td><td>洞察</td><td><span class="p2">P2</span></td><td>云</td><td>价值可视化</td></tr><tr><td>AIoT-14</td><td>隐私控制台</td><td>隐私</td><td><span class="p0">P0</span></td><td>端+云</td><td>建立信任</td></tr><tr><td>AIoT-15</td><td>长辈模式与远程协助</td><td>关怀</td><td><span class="p1">P1</span></td><td>云</td><td>银发友好</td></tr><tr><td>AIoT-16</td><td>语音助手接入</td><td>联动</td><td><span class="p2">P2</span></td><td>云</td><td>免手操作</td></tr></table></div></div>
+<div class="two">
+ <div class="card"><h2>页面信息架构</h2><table><tr><th>层级</th><th>页面</th><th>核心功能</th><th>交互要点</th></tr><tr><td>L1</td><td>首页 Home</td><td>状态卡+实时地图+一键清扫/回充</td><td>一眼可见状态；大按钮免寻找</td></tr><tr><td>L2</td><td>清扫 Clean</td><td>模式/吸力/次数/沿边</td><td>图标化少术语；常用存为快捷</td></tr><tr><td>L2</td><td>地图 Map</td><td>分区、命名、禁区、虚拟墙、跨层</td><td>拖拽编辑+撤销；多楼层切换</td></tr><tr><td>L2</td><td>定时 Schedule</td><td>按日/周定时、每房间排程</td><td>简化为'每天几点'</td></tr><tr><td>L2</td><td>设备 Device</td><td>电量、耗材寿命、基站状态</td><td>寿命可视化+一键复购</td></tr><tr><td>L2</td><td>场景 Scenes</td><td>IFTTT 自动化、智能建议</td><td>模板化场景，零配置上手</td></tr><tr><td>L2</td><td>设置 Settings</td><td>偏好、隐私、网络、OTA、家庭共享</td><td>隐私开关置顶、状态回显</td></tr><tr><td>L3</td><td>长辈模式</td><td>三键：清扫/回充/求助</td><td>默认关、一键切；语音引导</td></tr><tr><td>L3</td><td>故障帮助</td><td>白话原因+图文/视频步骤</td><td>不显示代码，给解决方案</td></tr><tr><td>L3</td><td>个人数据与隐私</td><td>导出/删除/权限管理</td><td>一键导出/删除数据</td></tr><tr><td>L3</td><td>OTA 中心</td><td>版本、更新、灰度、回滚入口</td><td>显示更新日志与回滚</td></tr></table></div>
+ <div class="card"><h2>智能联动场景</h2><table><tr><th>场景</th><th>触发</th><th>执行动作</th><th>价值</th></tr><tr><td>离家自动清扫</td><td>手机 GPS 离开家方圆 500m</td><td>启动全屋清扫，完成后回充</td><td>回家即干净</td></tr><tr><td>回家前预清扫</td><td>日历/地理围栏触发</td><td>客厅+玄关快速清扫</td><td>进门清爽</td></tr><tr><td>宠物模式</td><td>App 手动/定时开启</td><td>避开宠物常驻区+防缠绕主刷</td><td>不扰宠不缠毛</td></tr><tr><td>餐后厨房场景</td><td>厨房分区事后</td><td>厨房重点清扫+拖地</td><td>饭后免手清洁</td></tr><tr><td>梅雨除湿巡回</td><td>天气 API 湿度>80%</td><td>增加拖地频次</td><td>防潮防滑</td></tr><tr><td>勿扰夜间</td><td>时间 22:00-07:00</td><td>关闭语音/声音，仅灯语</td><td>不扰睡眠</td></tr><tr><td>客人来访</td><td>App 一键/门铃联动</td><td>全屋快速清扫+静音</td><td>待客体面</td></tr><tr><td>耗材预警</td><td>寿命<10%</td><td>App+基站提醒并推荐购买</td><td>不断档</td></tr></table></div>
+</div>
+<div class="two">
+ <div class="card"><h2>安全与隐私</h2><table><tr><th>维度</th><th>设计</th><th>合规依据</th></tr><tr><td>传输加密</td><td>全链路 TLS 1.3</td><td>GDPR / EN 18031</td></tr><tr><td>设备认证</td><td>一机一证 + 双向认证</td><td>CRA 网络弹性</td></tr><tr><td>数据最小化</td><td>视觉特征不出端</td><td>GDPR 数据最小化</td></tr><tr><td>权限分级</td><td>控制/查看分权</td><td>GDPR 访问控制</td></tr><tr><td>用户可控</td><td>一键导出/删除</td><td>GDPR 第15/17条</td></tr><tr><td>硬隐私</td><td>物理静音+状态点</td><td>HMI 隐私可视</td></tr><tr><td>OTA 安全</td><td>签名校验+A/B+灰度</td><td>EN 18031 / CRA</td></tr><tr><td>本地优先</td><td>断网可用核心功能</td><td>可靠性要求</td></tr></table></div>
+ <div class="card"><h2>核心 API 接口</h2><table><tr><th>接口</th><th>方法</th><th>用途</th><th>降级</th></tr><tr><td>/v1/auth/token</td><td>POST</td><td>登录鉴权</td><td>本地缓存会话</td></tr><tr><td>/v1/devices/bind</td><td>POST</td><td>扫码绑定设备</td><td>局域网直连配网</td></tr><tr><td>/v1/devices/{id}/state</td><td>GET</td><td>查询实时状态</td><td>显示最后状态</td></tr><tr><td>/v1/devices/{id}/cmd</td><td>POST</td><td>控制指令(启停/回充)</td><td>局域网直连</td></tr><tr><td>/v1/devices/{id}/map</td><td>GET</td><td>拉取加密地图</td><td>本地地图优先</td></tr><tr><td>/v1/devices/{id}/ota/check</td><td>GET</td><td>检查更新</td><td>跳过不影响使用</td></tr><tr><td>/v1/devices/{id}/ota/apply</td><td>POST</td><td>触发升级/回滚</td><td>A/B 自动回滚</td></tr><tr><td>/v1/tasks</td><td>CRUD</td><td>定时任务增删查改</td><td>端侧本地任务表</td></tr><tr><td>/v1/scenes</td><td>CRUD</td><td>场景规则管理</td><td>端侧缓存规则</td></tr><tr><td>/v1/telemetry/upload</td><td>POST</td><td>脱敏遥测上报</td><td>断网缓存补传</td></tr><tr><td>/v1/privacy/export</td><td>POST</td><td>数据导出(GDPR)</td><td>—</td></tr><tr><td>/v1/privacy/delete</td><td>DELETE</td><td>数据删除(GDPR)</td><td>—</td></tr></table></div>
+</div>
+<div class="card"><h2>开发排期（与整机阶段对齐）</h2><table><tr><th>模块</th><th>阶段</th><th>起-止周</th><th>交付</th></tr><tr><td>账号/配网/设备绑定</td><td>P2 EVT</td><td>W3-W5</td><td>配网可用</td></tr><tr><td>状态/地图/远程控制</td><td>P2 EVT</td><td>W4-W6</td><td>核心页面可用</td></tr><tr><td>AI 语义分区</td><td>P3 DVT</td><td>W6-W10</td><td>自动命名</td></tr><tr><td>定时任务/场景引擎</td><td>P3 DVT</td><td>W8-W12</td><td>自动化可用</td></tr><tr><td>隐私控制台/GDPR</td><td>P3 DVT</td><td>W9-W13</td><td>数据可控</td></tr><tr><td>OTA 中心</td><td>P3 DVT</td><td>W10-W13</td><td>升级/回滚</td></tr><tr><td>生态互联 Matter/语音</td><td>P4 PVT</td><td>W14-W17</td><td>生态接入</td></tr><tr><td>习惯学习/诊断</td><td>P5 爬坡</td><td>W19-W26</td><td>智能推荐</td></tr></table></div>
+<div class="card"><h2>免责声明</h2><div class="note">APP/AIoT 目标方案；功能与架构须经样机联调、隐私评估与认证复核后冻结。 云端 AI 功能依赖数据积累与隐私合规评估；本方案不构成量产验证或法律意见，须经样机联调与认证复核后冻结。</div></div>
+</div></body></html>

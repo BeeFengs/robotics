@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LR-8 硬件设计一页纸看板</title>
+<style>
+:root{
+  --bg:#ffffff; --card:#f5f8fc; --ink:#1a2733; --muted:#5b6b7b;
+  --line:#c8d4e0; --accent:#1f4e79; --accent2:#0f766e;
+  --warn:#b45309; --danger:#b91c1c; --ok:#15803d;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#111827;--card:#1c2735;--ink:#e5edf5;--muted:#a8b8c8;
+        --line:#384759;--accent:#7cb0e0;--accent2:#5eead4;
+        --warn:#fbbf24;--danger:#fca5a5;--ok:#86efac;}
+}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:var(--bg);color:var(--ink);
+     font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:13px;line-height:1.6}
+.sheet{max-width:1000px;margin:0 auto}
+h1{font-size:20px;margin:0 0 4px;font-weight:600;color:var(--accent)}
+h2{font-size:14px;margin:0 0 8px;font-weight:600;color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 16px;font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi .v{font-size:19px;font-weight:600;color:var(--accent)}
+.kpi .l{font-size:11px;color:var(--muted)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--accent);color:var(--bg);font-weight:600}
+.tag{display:inline-block;padding:1px 6px;border:1px solid var(--line);border-radius:10px;font-size:11px;color:var(--muted)}
+.hl{color:var(--accent2);font-weight:600}
+.note{font-size:11px;color:var(--muted);margin-top:6px}
+.disc{margin-top:14px;padding:10px 12px;border:1px solid var(--danger);border-radius:8px;font-size:11px;color:var(--danger)}
+svg{width:100%;height:auto;display:block}
+@media print{body{padding:0}.card,.kpi{break-inside:avoid}}
+</style>
+</head>
+<body><div style="background:#fff7e6;border:1px solid #ffa940;color:#613400;padding:10px 14px;margin:10px;font-size:13px;line-height:1.6">⚠️ 免责声明与 AIGC 标识：本资料由 AI 辅助生成（AIGC），为 LR-8 扫地机器人概念的设计目标、计划安排或公开信息整理，不是量产验证、测试结论、认证文件、财务数据或法律意见。内部商业数字已脱敏；文中第三方品牌与产品仅作公开信息对标，与相关权利人无关联、授权或背书。转载或商用前请自行核验并遵守原权利人条款，如涉侵权请联系维护者删除。</div>
+<div class="sheet">
+<h1>LR-8 硬件设计一页纸看板</h1>
+<p class="sub">电路与电控系统 · 欧洲 €699–899 全能基站机 · 德国首发 · v1.0 2026-12 · 推断性设计，非已投产原理图/PCB</p>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">MR536</div><div class="l">主控 8 核 + NPU 4TOPS / 5W</div></div>
+  <div class="kpi"><div class="v">1 kHz</div><div class="l">控制域电机闭环（硬实时）</div></div>
+  <div class="kpi"><div class="v">92.16 Wh</div><div class="l">14.4V / 6400mAh 电池</div></div>
+  <div class="kpi"><div class="v">¥205</div><div class="l">B 类主控电控估算</div></div>
+</div>
+
+<div class="row">
+<div class="card">
+<h2>① 双域硬件架构</h2>
+<svg viewBox="0 0 680 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>LR-8 双域硬件架构</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+<rect x="20" y="20" width="300" height="210" rx="16" fill="var(--card)" stroke="var(--accent)" stroke-width="1"/>
+<text x="38" y="45" font-size="13" font-weight="600" fill="var(--accent)">AI 域 · Linux</text>
+<text x="38" y="72" font-size="12" fill="var(--ink)">MR536 8 核 + NPU 4TOPS</text>
+<text x="38" y="96" font-size="12" fill="var(--ink)">LPDDR4X + eMMC/UFS 双分区</text>
+<text x="38" y="120" font-size="12" fill="var(--ink)">dToF · 双目 RGB · 3D ToF</text>
+<text x="38" y="144" font-size="12" fill="var(--ink)">IMU · Wi-Fi/BT · VLM/SLAM</text>
+<text x="38" y="168" font-size="12" fill="var(--muted)">备：瑞芯微同 IDL 移植</text>
+<text x="38" y="196" font-size="12" fill="var(--muted)">软实时：VLM 10Hz</text>
+<rect x="360" y="20" width="300" height="210" rx="16" fill="var(--card)" stroke="var(--accent2)" stroke-width="1"/>
+<text x="378" y="45" font-size="13" font-weight="600" fill="var(--accent2)">控制域 · RTOS</text>
+<text x="378" y="72" font-size="12" fill="var(--ink)">GD32F103 副 MCU</text>
+<text x="378" y="96" font-size="12" fill="var(--ink)">BLDC 驱动 ×N · 20kHz PWM</text>
+<text x="378" y="120" font-size="12" fill="var(--ink)">悬崖 ×4 · 霍尔编码器 ×2</text>
+<text x="378" y="144" font-size="12" fill="var(--ink)">BMS I2C · 20VDC 充电</text>
+<text x="378" y="168" font-size="12" fill="var(--muted)">失效即停硬件路径</text>
+<text x="378" y="196" font-size="12" fill="var(--muted)">硬实时：电机 1kHz</text>
+<line x1="330" y1="125" x2="350" y2="125" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="90" y="248" width="500" height="40" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="1"/>
+<text x="340" y="273" font-size="12" text-anchor="middle" fill="var(--ink)">域间 IPC：共享内存 + IDL v1 主题总线（A/B 分区可独立升级）</text>
+</svg>
+<p class="note">分域理由：VLM 推理卡顿不得拖垮电机闭环；AI 重启时控制域可独立执行悬崖停机与返航。</p>
+</div>
+
+<div class="card">
+<h2>② 电源树</h2>
+<table>
+<tr><th>节点</th><th>参数</th><th>要点</th></tr>
+<tr><td>充电输入</td><td>20VDC / 2.5A / 50W</td><td>基站触点，极性识别</td></tr>
+<tr><td>充电管理</td><td>分段 CC-CV</td><td>NTC×2：&gt;40℃ 降流，&gt;45℃ 暂停</td></tr>
+<tr><td>电池</td><td>14.4V / 6400mAh / 92.16Wh</td><td>五重保护 + 短路 &lt;100μs</td></tr>
+<tr><td>V0P9 / V1P8</td><td>核心 / 存储 IO</td><td>DC-DC + 软启动 + 时序监控</td></tr>
+<tr><td>V5 / V3P3</td><td>传感器 / IO / Wi-Fi</td><td>独立 LDO，与电机电源隔离</td></tr>
+<tr><td>VMOT</td><td>12–14.4V</td><td>独立电源岛 + LC 滤波</td></tr>
+</table>
+<p class="note">兼容电池：RFID 校验而非锁定（白名单全功率 / 合规非白名单降 60% / 电气异常拒充）。</p>
+</div>
+</div>
+
+<div class="row">
+<div class="card">
+<h2>③ 关键规格与依据</h2>
+<table>
+<tr><th>维度</th><th>选择</th><th>依据</th></tr>
+<tr><td>主控</td><td>MR536 主 + 瑞芯微备</td><td>SLAM 芯片进口依赖 68%、占 BOM 12%</td></tr>
+<tr><td>感知</td><td>固态 dToF + 双目 + 3D ToF</td><td>7.9cm 无雷达塔；语义避障差异化</td></tr>
+<tr><td>悬崖</td><td>×4 独立 ADC + 硬件即停</td><td>石头 V02.57.88 悬崖误判事故</td></tr>
+<tr><td>PCB</td><td>6 层异形板，电源/地分区</td><td>79mm 尺寸链，风机横置区避让</td></tr>
+<tr><td>ESD/EMC</td><td>±8kV 接触 / ±15kV 空气</td><td>RED / FCC / EN 301 489 预留余量</td></tr>
+<tr><td>激光</td><td>Class 1 封闭 + EN 50689</td><td>按发射源判定，固态不豁免（iRobot 纯视觉 DoC 实证）</td></tr>
+<tr><td>安全</td><td>Secure Boot + TLS1.3 + 证书</td><td>EN 18031（2025-08 强制）/ CRA</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>④ 风险与里程碑</h2>
+<table>
+<tr><th>风险</th><th>等级</th><th>对策</th></tr>
+<tr><td>SLAM 芯片 68% 进口依赖</td><td><span class="tag">高</span></td><td>双源 + SoM 兼容 + 算法抽象</td></tr>
+<tr><td>5W SoC 无风扇散热</td><td><span class="tag">中</span></td><td>导热垫 + 石墨片 + 结温降频</td></tr>
+<tr><td>固态 dToF 早期成本</td><td><span class="tag">高</span></td><td>二供 + 量产降本，不堆线数</td></tr>
+<tr><td>RED/FCC/EN 18031 周期</td><td><span class="tag">高</span></td><td>认证模组 + 提前预扫 + 24h 响应</td></tr>
+</table>
+<p class="note"><b>P0</b> 0–3 月：原理图框架 + 双源定点 + 电源树仿真 + 认证模组选型<br>
+<b>P1</b> 4–8 月：首版 PCB + 上电调试 + SI/PI/热 + EMC 预扫<br>
+<b>P2</b> 9–15 月：双源换芯回归 + 认证送测 + DFT 夹具 + 样机冻结</p>
+</div>
+</div>
+
+<div class="disc">免责声明：全部器件型号、电压轨、接口速率为候选选型与设计目标，非已投产原理图/PCB；成本为公开 BOM 拆解估算，非供应商报价；合规措施不构成法律意见，需认证机构与法务复核。本文由 AI 辅助生成（AIGC），侵权联系删除。</div>
+</div>
+</body>
+</html>

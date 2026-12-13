@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LR-8 激光雷达方案 · 一页纸看板</title>
+<style>
+  :root{--navy:#1F3864;--blue:#2F5597;--light:#EEF3FA;--red:#C00000;--green:#548235;--amber:#BF8F00;--grey:#595959}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:#F4F6FA;color:#222;line-height:1.5;padding:24px}
+  .wrap{max-width:1280px;margin:0 auto}
+  header{background:var(--navy);color:#fff;padding:20px 28px;border-radius:12px 12px 0 0}
+  header h1{font-size:24px;font-weight:700;letter-spacing:.5px}
+  header .sub{font-size:13px;color:#C9D6EA;margin-top:6px}
+  header .badge{display:inline-block;background:var(--red);color:#fff;font-size:11px;padding:2px 10px;border-radius:12px;margin-left:12px;vertical-align:middle}
+  .grid{display:grid;gap:14px}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:1.1fr .9fr}
+  .row{margin-top:14px}
+  .card{background:#fff;border:1px solid #DDE4F0;border-radius:10px;padding:16px 18px}
+  .card h2{font-size:13px;color:var(--blue);font-weight:700;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--light);letter-spacing:.3px}
+  .kpi{text-align:center}
+  .kpi .num{font-size:27px;font-weight:700;color:var(--navy)}
+  .kpi .num.red{color:var(--red)}
+  .kpi .num.green{color:var(--green)}
+  .kpi .lbl{font-size:11px;color:var(--grey);margin-top:4px}
+  table{width:100%;border-collapse:collapse;font-size:11.5px}
+  th{background:var(--blue);color:#fff;padding:7px 8px;text-align:left;font-weight:600}
+  td{padding:7px 8px;border-bottom:1px solid #EDF0F5;vertical-align:top}
+  tr:nth-child(even) td{background:#F8FAFD}
+  .tag{display:inline-block;font-size:10px;padding:1px 7px;border-radius:10px;margin-right:4px}
+  .tag.r{background:#FCE4E4;color:var(--red)}
+  .tag.g{background:#E2F0D9;color:var(--green)}
+  .tag.a{background:#FFF2CC;color:var(--amber)}
+  .tag.b{background:#D9E2F3;color:var(--blue)}
+  .flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px}
+  .flow .box{background:var(--light);border:1px solid #C4D2E8;border-radius:8px;padding:8px 10px;flex:1;min-width:130px}
+  .flow .box b{color:var(--navy);font-size:12px}
+  .flow .arrow{color:var(--blue);font-weight:700;font-size:16px}
+  .big-quote{background:linear-gradient(135deg,#1F3864,#2F5597);color:#fff;border-radius:10px;padding:18px 22px;font-size:15px;line-height:1.7}
+  .big-quote b{color:#FFD966}
+  ul{list-style:none}
+  ul li{font-size:11.5px;padding:5px 0 5px 16px;position:relative;border-bottom:1px dashed #E8EDF5}
+  ul li:before{content:"";position:absolute;left:2px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+  ul li:last-child{border-bottom:none}
+  .phase{display:flex;gap:10px;font-size:11px}
+  .phase .p{flex:1;border-radius:8px;padding:10px 12px;border-left:4px solid}
+  .p0{background:#FCE4E4;border-color:var(--red)}
+  .p1{background:#FFF2CC;border-color:var(--amber)}
+  .p2{background:#E2F0D9;border-color:var(--green)}
+  .phase .p b{display:block;font-size:12px;margin-bottom:4px}
+  footer{font-size:10px;color:var(--grey);margin-top:14px;text-align:center;line-height:1.6}
+  @media print{body{background:#fff;padding:0}.card{break-inside:avoid}}
+</style>
+</head>
+<body><div style="background:#fff7e6;border:1px solid #ffa940;color:#613400;padding:10px 14px;margin:10px;font-size:13px;line-height:1.6">⚠️ 免责声明与 AIGC 标识：本资料由 AI 辅助生成（AIGC），为 LR-8 扫地机器人概念的设计目标、计划安排或公开信息整理，不是量产验证、测试结论、认证文件、财务数据或法律意见。内部商业数字已脱敏；文中第三方品牌与产品仅作公开信息对标，与相关权利人无关联、授权或背书。转载或商用前请自行核验并遵守原权利人条款，如涉侵权请联系维护者删除。</div>
+<div class="wrap">
+<header>
+  <h1>LR-8 激光雷达方案 · 一页纸看板 <span class="badge">设计稿 2026-12</span></h1>
+  <div class="sub">固态dToF激光雷达建图底座 + 视觉语义避障｜欧洲 €699–899 全能基站机 · 德国首发｜雷达做入场券，差异化押在避障·低矮·基站·养护</div>
+</header>
+
+<div class="row grid g4">
+  <div class="card kpi"><div class="num">≤8.0<span style="font-size:14px">cm</span></div><div class="lbl">机身高度目标（7.9cm）</div></div>
+  <div class="card kpi"><div class="num green">≥90%</div><div class="lbl">避障成功率（内部95%）</div></div>
+  <div class="card kpi"><div class="num">&lt;3%</div><div class="lbl">返修率（内部&lt;2%）</div></div>
+  <div class="card kpi"><div class="num red">€699–899</div><div class="lbl">零售价带 · 德国首发</div></div>
+</div>
+
+<div class="row big-quote">
+  设计定调：<b>雷达只做"永不迷路的建图底座"，不在雷达线数/量程上堆料</b>——那是专利红海与营销陷阱。
+  省下的预算全部押在 <b>实测零碰撞避障 + 7.9cm 低矮 + 真正免维护基站 + 木地板养护</b> 四处专利薄、痛点高的地方。
+  雷达管"我在哪"，视觉管"我面前是什么"。
+</div>
+
+<div class="row grid g2">
+  <div class="card">
+    <h2>感知架构（雷达主导 + 视觉语义）</h2>
+    <div class="flow">
+      <div class="box"><b>① 建图底座</b><br>固态dToF激光雷达<br>SPAD+VCSEL 前向嵌入<br><span style="color:#595959">管定位与绝对尺度</span></div>
+      <div class="arrow">→</div>
+      <div class="box"><b>② 避障语义</b><br>3D结构光/ToF + 双目RGB<br>端侧VLM识别物体<br><span style="color:#595959">管识别与绕行决策</span></div>
+      <div class="arrow">→</div>
+      <div class="box"><b>③ 执行</b><br>双防缠绕刷 + 3–4cm越障<br>免维护基站 + 养护液<br><span style="color:#595959">管清洁与免伺候</span></div>
+    </div>
+    <div style="margin-top:12px;font-size:11px;color:#595959">
+      近场冗余：红外/超声/悬崖(≥2组)/Hall　｜　姿态补偿：IMU　｜　主控：全志MR536主 + 瑞芯微备（双源规避68%进口卡口）
+    </div>
+  </div>
+  <div class="card">
+    <h2>为什么仍然选激光雷达（2026市面实证）</h2>
+    <ul>
+      <li>iRobot 纯视觉十年：市占 60%→&lt;8%，2025-12 破产；2026 新品全线转 LiDAR</li>
+      <li>Shark 早期 camera VIO，2026 在售 8 款全部 360° LiDAR</li>
+      <li>追觅慧目 F9（纯视觉）2026-03 下市；L60 Ultra 改用单颗 3D ToF</li>
+      <li>唯一坚持者 Matic：WIRED 10/10，但导航仅 2.15/5、227分钟/户型、$1495、仅美国</li>
+      <li>石头/追觅 2026 旗舰全部"去旋转塔"——赢的是<b>去塔融合</b>，本方案用固态dToF兼顾雷达可靠性与薄机身</li>
+    </ul>
+  </div>
+</div>
+
+<div class="row grid g2">
+  <div class="card">
+    <h2>关键规格（15项节选 · 全部可验收）</h2>
+    <table>
+      <tr><th>规格</th><th>目标</th><th>依据</th></tr>
+      <tr><td>机身高度</td><td><b>≤8.0cm</b></td><td>科沃斯95mm不达标；紧凑户型</td></tr>
+      <tr><td>避障成功率</td><td><b>≥90%</b></td><td>差评第一因47.52%；专利稀薄</td></tr>
+      <tr><td>越障高度</td><td>3–4cm</td><td>新房门槛收紧至10–20mm</td></tr>
+      <tr><td>防缠绕</td><td>主刷+边刷双防</td><td>欧洲49%养宠</td></tr>
+      <tr><td>吸力</td><td>25–30kPa+清除率</td><td>PA军备竞赛是陷阱</td></tr>
+      <tr><td>基站维护</td><td>防堵防霉+透明周期</td><td>NTF退货35%源于此</td></tr>
+      <tr><td>售后</td><td>≤5工作日响应</td><td>三家Trustpilot&lt;2.1/5</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>专利规避 · 风险缓释</h2>
+    <table>
+      <tr><th>项目</th><th>策略</th></tr>
+      <tr><td><span class="tag r">避开</span>越障机械结构</td><td>3–4cm够用，不做8.8cm机械腿（追觅多国同族）</td></tr>
+      <tr><td><span class="tag r">避开</span>洗地滚筒</td><td>不自研底层（科沃斯CN114983290B），用养护液差异</td></tr>
+      <tr><td><span class="tag a">谨慎</span>雷达编码</td><td>dToF绕开编码方式，FTO必查（石头同族）</td></tr>
+      <tr><td><span class="tag g">主攻</span>避障/基站/低矮</td><td>专利稀薄区，FTO后建壁垒+实用新型</td></tr>
+      <tr><td><span class="tag a">高</span>避障不达标</td><td>24物体集硬验收，未达标不放行</td></tr>
+      <tr><td><span class="tag a">高</span>OTA翻车/NTF退货</td><td>灰度发布+回滚；真实场景标注+透明周期</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="row card">
+  <h2>里程碑（按 ROI 排序：先堵漏 → 再卡位 → 后布局，绝不反过来堆参数）</h2>
+  <div class="phase">
+    <div class="p p0"><b>P0 堵漏 · 0–3月</b>避障24物体集达标｜OTA回归+回滚｜宣传口径改革（Pa/越障/500㎡改真实场景）｜售后SLA落地<br><span style="color:#595959">最大ROI、无需新硬件，直接吃NTF红利</span></div>
+    <div class="p p1"><b>P1 卡位 · 3–9月</b>7.9cm结构定型｜双防缠绕证据｜基站防堵防霉+透明周期｜木地板养护卡位｜FTO完成<br><span style="color:#595959">必过缺口+专利薄区</span></div>
+    <div class="p p2"><b>P2 布局 · 9–15月</b>德国首发€699–899｜CRA漏洞响应流程｜2027电池可拆换预研｜PPWR包装<br><span style="color:#595959">市场机会+未来合规节点</span></div>
+  </div>
+</div>
+
+<footer>
+  合规要点：CE为自我声明无证书｜固态dToF仍是激光源，EN 60825-1/EN 50689不可省（iRobot纯视觉DoC实证）｜ErP电池机器人豁免｜美国用UL 1017<br>
+  免责声明：本看板为基于公开数据与前期调研的推断性设计，非实测验证；BOM为测算区间非报价；专利状态2026-12快照需FTO复核。AI辅助生成，侵权联系删除。
+</footer>
+</div>
+</body>
+</html>

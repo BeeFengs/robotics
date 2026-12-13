@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LR-8 包材内容看板</title>
+<style>
+  :root { --navy:#1F4E78; --blue:#4472C4; --light:#E0F2FE; --ink:#1F2937; --muted:#64748B; --red:#DC2626; --green:#15803D; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif; color:var(--ink); background:#F8FAFC; }
+  header { background:linear-gradient(120deg,var(--navy),var(--blue)); color:#fff; padding:28px 36px; }
+  h1 { margin:0 0 8px; font-size:26px; }
+  header p { margin:4px 0; opacity:.92; font-size:13px; }
+  main { max-width:1200px; margin:0 auto; padding:24px 36px 48px; }
+  .kpis { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:22px; }
+  .kpi { background:#fff; border:1px solid #E2E8F0; border-radius:10px; padding:16px; box-shadow:0 2px 8px rgba(15,23,42,.05); }
+  .kpi b { display:block; font-size:28px; color:var(--navy); }
+  .kpi span { font-size:13px; color:var(--muted); }
+  section { background:#fff; border:1px solid #E2E8F0; border-radius:10px; padding:20px 22px; margin-bottom:18px; }
+  h2 { font-size:18px; color:var(--navy); margin:0 0 14px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { border:1px solid #D8E1EC; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#EFF6FF; color:#1E3A5F; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:12px; font-size:12px; margin-right:4px; }
+  .must { background:#FEE2E2; color:#991B1B; }
+  .cond { background:#FEF3C7; color:#92400E; }
+  .rec { background:#DCFCE7; color:#166534; }
+  .note { background:#FFF7ED; border-left:4px solid #F97316; padding:12px 14px; font-size:13px; margin-top:12px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  code { background:#F1F5F9; padding:1px 4px; border-radius:4px; }
+  svg { width:100%; height:auto; border:1px solid #E2E8F0; border-radius:8px; background:#fff; }
+  footer { text-align:center; color:var(--muted); font-size:12px; padding:10px 0 30px; }
+</style>
+</head>
+<body><div style="background:#fff7e6;border:1px solid #ffa940;color:#613400;padding:10px 14px;margin:10px;font-size:13px;line-height:1.6">⚠️ 免责声明与 AIGC 标识：本资料由 AI 辅助生成（AIGC），为 LR-8 扫地机器人概念的设计目标、计划安排或公开信息整理，不是量产验证、测试结论、认证文件、财务数据或法律意见。内部商业数字已脱敏；文中第三方品牌与产品仅作公开信息对标，与相关权利人无关联、授权或背书。转载或商用前请自行核验并遵守原权利人条款，如涉侵权请联系维护者删除。</div>
+<header>
+  <h1>LR-8 包材内容看板</h1>
+  <p>说明书 · 侧唛 · 铭牌 · 认证警示标签｜版本 v0.1｜2026-12-13</p>
+  <p>评审稿，不是印刷终稿、认证结论或法律意见；所有【待填】项量产前必须清零。</p>
+</header>
+<main>
+  <div class="kpis">
+    <div class="kpi"><b>20</b><span>包材物料项</span></div>
+    <div class="kpi"><b>64</b><span>侧唛+铭牌字段</span></div>
+    <div class="kpi"><b>27</b><span>说明书章节</span></div>
+    <div class="kpi"><b>30</b><span>警示标签</span></div>
+    <div class="kpi"><b>26</b><span>法规映射条款</span></div>
+  </div>
+
+  <section>
+    <h2>1. 标识位置总览</h2>
+    <svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <style>
+          .t{font-family:"Microsoft YaHei",sans-serif;fill:#1F2937;font-size:12px}
+          .h{font-size:15px;font-weight:700;fill:#1F4E78}
+          .b{fill:#F8FAFC;stroke:#94A3B8;stroke-width:1.5;rx:6}
+          .z{fill:#E0F2FE;stroke:#4472C4;rx:4}
+          .w{fill:#FEE2E2;stroke:#DC2626;rx:4}
+        </style>
+      </defs>
+      <text x="20" y="28" class="t h">A 销售彩盒侧唛</text>
+      <rect x="20" y="42" width="390" height="240" class="b"/>
+      <rect x="35" y="56" width="360" height="48" class="z"/>
+      <text x="45" y="76" class="t">产品名 / 型号 / SKU / EAN</text>
+      <text x="45" y="94" class="t">LR-8 | LR8-BASE-01 | 【待填】</text>
+      <rect x="35" y="116" width="220" height="70" class="z"/>
+      <text x="45" y="136" class="t">净重 / 毛重 / 尺寸</text>
+      <text x="45" y="154" class="t">N.W. / G.W. 【待实测】</text>
+      <text x="45" y="172" class="t">LOT / MFG / 原产国</text>
+      <rect x="265" y="116" width="130" height="70" class="w"/>
+      <text x="275" y="136" class="t">EU RP / US RP</text>
+      <text x="275" y="154" class="t">【法定信息待填】</text>
+      <rect x="35" y="198" width="360" height="68" class="z"/>
+      <text x="45" y="220" class="t">[CE] [WEEE] [Li-ion] CLASS 1 LASER PRODUCT</text>
+      <text x="45" y="242" class="t">[一维条码] [说明书 QR]</text>
+      <text x="20" y="310" class="t h">B 机器人底部铭牌</text>
+      <rect x="450" y="42" width="200" height="130" class="b"/>
+      <text x="462" y="62" class="t">LR-8 | SN 【待填】</text>
+      <text x="462" y="82" class="t">14.4V DC | 6400mAh</text>
+      <text x="462" y="102" class="t">Li-ion NCM | 92.16Wh</text>
+      <text x="462" y="122" class="t">CLASS 1 LASER PRODUCT</text>
+      <text x="462" y="142" class="t">[CE] [FCC/SDoC] [UL*] [WEEE]</text>
+      <text x="450" y="196" class="t h">C 基站背面铭牌</text>
+      <rect x="450" y="208" width="200" height="74" class="b"/>
+      <text x="462" y="228" class="t">LR8-BASE-01</text>
+      <text x="462" y="246" class="t">Input 100–240V~ 50/60Hz</text>
+      <text x="450" y="310" class="t h">D 电池包标签</text>
+      <rect x="680" y="42" width="200" height="180" class="b"/>
+      <text x="692" y="62" class="t">LR8-BAT-01 | 14.4V</text>
+      <text x="692" y="80" class="t">6400mAh | 92.16Wh</text>
+      <text x="692" y="98" class="t">[QR] [WEEE] [Li-ion]</text>
+      <text x="692" y="116" class="t">Do not incinerate.</text>
+      <rect x="690" y="208" width="200" height="74" class="b"/>
+      <text x="700" y="228" class="t">E 说明书与合规单页</text>
+      <text x="700" y="248" class="t">27 章 · 7 语种</text>
+      <text x="700" y="266" class="t">安全 / 合规 / 回收</text>
+    </svg>
+  </section>
+
+  <div class="grid2">
+    <section>
+      <h2>2. 说明书必备结构</h2>
+      <table>
+        <tr><th>模块</th><th>关键内容</th></tr>
+        <tr><td>安全</td><td>阅读全部说明、儿童宠物、室内使用、地面与楼梯、市电与电池、激光 Class 1</td></tr>
+        <tr><td>使用</td><td>包装清单、部件识别、首次配网建图、清扫模式、App 与灯语</td></tr>
+        <tr><td>维护</td><td>尘盒/滤网/拖布/基站自清洁、耗材周期、免工具换电</td></tr>
+        <tr><td>合规</td><td>EU DoC 摘要、FCC/SDoC、UL、DOE、UK PSTI、GDPR/CCPA、WEEE</td></tr>
+        <tr><td>支持</td><td>故障排除、OTA 回滚、安全支持期、保修、联系方式、修订记录</td></tr>
+      </table>
+    </section>
+    <section>
+      <h2>3. 侧唛必填字段</h2>
+      <table>
+        <tr><th>字段</th><th>模板</th></tr>
+        <tr><td>型号/SKU</td><td>LR-8 / LR8-BASE-01；SKU 按区域编码，待商务确认</td></tr>
+        <tr><td>净毛重与尺寸</td><td>N.W. / G.W. / Carton size 均待实测，不得估填</td></tr>
+        <tr><td>责任方</td><td>EU RP 与 US RP 法定信息待法务回填</td></tr>
+        <tr><td>追溯</td><td>LOT / MFG / SN 与 MES 绑定</td></tr>
+        <tr><td>标志</td><td>CE（DoC 后）、WEEE、Li-ion、Class 1 Laser、条码与 QR</td></tr>
+      </table>
+    </section>
+  </div>
+
+  <section>
+    <h2>4. 警示标签分级</h2>
+    <table>
+      <tr><th>级别</th><th>代表标签</th><th>判断口径</th></tr>
+      <tr><td><span class="tag must">强制</span></td><td>WEEE、Class 1 Laser、EU RP、FCC/UL（获证后）、UN38.3 运输、电池回收</td><td>法规、认证或平台强制，缺项不得上市</td></tr>
+      <tr><td><span class="tag cond">条件强制</span></td><td>CE、FCC ID、UL 标志、Prop 65、UKCA、PPWR 材质代码、电池可拆换声明</td><td>由市场、认证路径、运输配置或物质评估触发</td></tr>
+      <tr><td><span class="tag rec">推荐</span></td><td>Read manual、Keep dry、Fragile、儿童远离、维护前断电</td><td>降低误用与产品责任风险，提升一致性</td></tr>
+    </table>
+    <div class="note">关键红线：未获证不得印 UL 标志；走 SDoC 路径不应印 FCC ID；未触发 Prop 65 不得印加州警告；DoC 未签署不得加贴 CE。</div>
+  </section>
+
+  <section>
+    <h2>5. 铭牌电气参数口径</h2>
+    <div class="grid2">
+      <div>
+        <table>
+          <tr><th>对象</th><th>字段</th><th>口径</th></tr>
+          <tr><td>机器人</td><td>电池</td><td>14.4V / 6400mAh / 92.16Wh</td></tr>
+          <tr><td>机器人</td><td>额定功率</td><td>【待硬件实测冻结】</td></tr>
+          <tr><td>机器人</td><td>激光</td><td>CLASS 1 LASER PRODUCT</td></tr>
+          <tr><td>基站</td><td>输入</td><td>100–240V~ 50/60Hz【待冻结】</td></tr>
+          <tr><td>基站</td><td>输出</td><td>20V DC 2.5A（50W）</td></tr>
+        </table>
+      </div>
+      <div>
+        <table>
+          <tr><th>对象</th><th>字段</th><th>口径</th></tr>
+          <tr><td>基站</td><td>电气分类</td><td>Class I / II【待安规报告】</td></tr>
+          <tr><td>电池</td><td>型号</td><td>LR8-BAT-01</td></tr>
+          <tr><td>电池</td><td>化学体系</td><td>Li-ion NCM 4S2P</td></tr>
+          <tr><td>电池</td><td>QR</td><td>容量/体系/批号/回收指引</td></tr>
+          <tr><td>全对象</td><td>责任方</td><td>【法定信息待填】</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>6. 量产前占位项清零清单</h2>
+    <table>
+      <tr><th>#</th><th>占位项</th><th>责任方</th></tr>
+      <tr><td>1</td><td>制造商、EU RP、US RP 法定名称与地址</td><td>法务</td></tr>
+      <tr><td>2</td><td>机器人/基站额定功率、输入功率、电气分类号</td><td>硬件/认证</td></tr>
+      <tr><td>3</td><td>FCC ID 或 SDoC 路径及声明文本</td><td>认证</td></tr>
+      <tr><td>4</td><td>UL 编号、FDA 激光报告编号与最终措辞</td><td>认证/法务</td></tr>
+      <tr><td>5</td><td>Prop 65 物质清单、UN3481 运输确认</td><td>法务/物流</td></tr>
+      <tr><td>6</td><td>EAN、SKU、批号规则、净毛重、外箱尺寸</td><td>商务/结构</td></tr>
+      <tr><td>7</td><td>电池 QR 内容、安全支持期、保修与售后联系方式</td><td>软件/法务</td></tr>
+    </table>
+  </section>
+</main>
+<footer>LR-8 包材内容 v0.1｜AIGC 辅助整理｜非法律意见、非认证结论、非量产印刷稿</footer>
+</body>
+</html>

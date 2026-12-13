@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>LR-8 整机零件级装配爆炸图</title><style>
+body{font-family:"Microsoft YaHei",sans-serif;background:var(--bg,#F7F9FC);padding:20px;margin:0}
+.page{max-width:900px;margin:0 auto;background:#FFFFFF;border:1px solid #C9D4E0;border-radius:12px;padding:20px 24px}
+.drawing{border:1px solid #C9D4E0;border-radius:8px;padding:6px 10px;background:#FFFFFF}
+
+:root{--bg:#F7F9FC;--card:#FFFFFF;--secondary:#EDF3FA;--border:#C9D4E0;--fg:#1F2A38;--muted:#5B6B7F}
+svg .th{font-family:"Microsoft YaHei",sans-serif;font-size:14px;font-weight:500;fill:var(--fg)}
+svg .ts{font-family:"Microsoft YaHei",sans-serif;font-size:12px;fill:var(--muted)}
+svg .arr{stroke:var(--fg);fill:none;stroke-width:1}
+svg .leader{stroke:var(--border);fill:none;stroke-width:0.5;stroke-dasharray:3 2}
+svg .c-blue{--node-bg:#E8F0FE;--node-border:#3B6FD4;--node-text:#1F3A5F;--node-text-sub:#44546A}
+svg .c-coral{--node-bg:#FDECE7;--node-border:#C9532B;--node-text:#7A2E14;--node-text-sub:#8A4A32}
+@media print{body{background:#fff;padding:0}.page{border:none;max-width:none}}
+</style></head><body><div style="background:#fff7e6;border:1px solid #ffa940;color:#613400;padding:10px 14px;margin:10px;font-size:13px;line-height:1.6">⚠️ 免责声明与 AIGC 标识：本资料由 AI 辅助生成（AIGC），为 LR-8 扫地机器人概念的设计目标、计划安排或公开信息整理，不是量产验证、测试结论、认证文件、财务数据或法律意见。内部商业数字已脱敏；文中第三方品牌与产品仅作公开信息对标，与相关权利人无关联、授权或背书。转载或商用前请自行核验并遵守原权利人条款，如涉侵权请联系维护者删除。</div><div class="page"><div class="drawing"><svg viewBox="0 0 680 810" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>LR-8 整机零件级装配爆炸图</title><desc>八个实物零件沿装配轴线分解，带序号引线、逐件尺寸标注与BOM对照表</desc>
+<defs><marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text class="th" x="40" y="26">整机装配爆炸图 · 零件级分解</text>
+<text class="ts" x="40" y="44">图号 LR8-ASM-000 · 轴测分解 · 单位 mm · 非 1:1 · 装配顺序 ⑤→① 自下而上</text>
+<line class="arr" x1="300" y1="72" x2="300" y2="582" stroke-dasharray="4 4"/>
+<text class="ts" x="306" y="82">装配轴</text>
+<g>
+<ellipse cx="300" cy="112" rx="118" ry="28" fill="var(--secondary)" stroke="var(--border)" stroke-width="0.5"/>
+<ellipse cx="300" cy="112" rx="98" ry="21" fill="none" stroke="var(--muted)" stroke-width="0.5"/>
+<rect x="264" y="97" width="72" height="15" rx="3" fill="var(--card)" stroke="var(--muted)" stroke-width="0.5"/>
+<circle cx="248" cy="110" r="6" fill="var(--card)" stroke="var(--muted)" stroke-width="0.5"/>
+<circle cx="228" cy="110" r="6" fill="var(--card)" stroke="var(--muted)" stroke-width="0.5"/>
+<text class="ts" x="300" y="116" text-anchor="middle">dToF窗 · 双目 · 3D ToF</text>
+</g>
+<g class="c-blue"><circle cx="160" cy="112" r="13" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="th" x="160" y="112" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">1</text></g>
+<line class="leader" x1="173" y1="112" x2="184" y2="112"/>
+<text class="ts" x="40" y="98">① 上壳 + 感知窗</text><text class="ts" x="40" y="114">H12 · 无雷达塔</text><text class="ts" x="40" y="130">双目基线 60±1</text>
+<g>
+<rect x="198" y="204" width="108" height="9" rx="2" fill="var(--secondary)" stroke="var(--border)" stroke-width="0.5"/>
+<rect x="212" y="200" width="14" height="4" fill="var(--card)" stroke="var(--border)" stroke-width="0.5"/>
+<rect x="252" y="200" width="20" height="4" fill="var(--card)" stroke="var(--border)" stroke-width="0.5"/>
+<rect x="330" y="192" width="100" height="46" rx="4" fill="var(--secondary)" stroke="var(--border)" stroke-width="0.5"/>
+<rect x="342" y="186" width="12" height="6" fill="var(--card)" stroke="var(--border)" stroke-width="0.5"/>
+<rect x="406" y="186" width="12" height="6" fill="var(--card)" stroke="var(--border)" stroke-width="0.5"/>
+<text class="ts" x="380" y="220" text-anchor="middle">电池包</text>
+</g>
+<g class="c-blue"><circle cx="160" cy="214" r="13" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="th" x="160" y="214" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">2</text></g>
+<line class="leader" x1="173" y1="214" x2="196" y2="214"/>
+<text class="ts" x="40" y="200">② 主控板 + 电池</text><text class="ts" x="40" y="216">电池 268×140×22</text><text class="ts" x="40" y="232">14.4V / 6400mAh</text>
+<g>
+<circle cx="252" cy="312" r="24" fill="var(--secondary)" stroke="var(--border)" stroke-width="0.5"/>
+<circle cx="252" cy="312" r="8" fill="var(--card)" stroke="var(--muted)" stroke-width="0.5"/>
+<path d="M268 300 L300 296 L300 320 L268 322 Z" fill="var(--secondary)" stroke="var(--border)" stroke-width="0.5"/>
+<path d="M336 296 L410 292 L402 332 L336 330 Z" fill="var(--secondary)" stroke="var(--border)" stroke-width="0.5"/>
+<text class="ts" x="372" y="316" text-anchor="middle">尘盒 400ml</text>
+</g>
+<g class="c-blue"><circle cx="160" cy="312" r="13" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="th" x="160" y="312" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">3</text></g>
+<line class="leader" x1="173" y1="312" x2="228" y2="312"/>
+<text class="ts" x="40" y="298">③ 风机 + 尘盒层</text><text class="ts" x="40" y="314">层高 28 · 横置风机</text><text class="ts" x="40" y="330">垂直风道 · 侧抽</text>
+<g>
+<path d="M222 400 L378 406 L378 418 L222 430 Z" fill="var(--secondary)" stroke="var(--border)" stroke-width="0.5"/>
+<ellipse cx="222" cy="415" rx="8" ry="15" fill="var(--card)" stroke="var(--muted)" stroke-width="0.5"/>
+<ellipse cx="378" cy="412" rx="5" ry="6" fill="var(--card)" stroke="var(--muted)" stroke-width="0.5"/>
+<ellipse cx="255" cy="450" rx="34" ry="10" fill="var(--secondary)" stroke="var(--border)" stroke-width="0.5"/>
+<ellipse cx="345" cy="450" rx="34" ry="10" fill="var(--secondary)" stroke="var(--border)" stroke-width="0.5"/>
+<line class="arr" x1="255" y1="468" x2="345" y2="468" marker-start="url(#arrowhead)" marker-end="url(#arrowhead)"/>
+<text class="ts" x="300" y="480" text-anchor="middle">盘心距 140</text>
+</g>
+<g class="c-blue"><circle cx="160" cy="416" r="13" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="th" x="160" y="416" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">4</text></g>
+<line class="leader" x1="173" y1="416" x2="220" y2="416"/>
+<text class="ts" x="40" y="400">④ 清洁执行层</text><text class="ts" x="40" y="416">主刷 265 · 锥度1:1.3</text><text class="ts" x="40" y="432">双拖布 φ110 · 抬升10</text>
+<g>
+<ellipse cx="300" cy="540" rx="120" ry="28" fill="var(--secondary)" stroke="var(--border)" stroke-width="0.5"/>
+<ellipse cx="300" cy="540" rx="100" ry="21" fill="none" stroke="var(--muted)" stroke-width="0.5"/>
+<ellipse cx="212" cy="557" rx="12" ry="17" fill="var(--card)" stroke="var(--muted)" stroke-width="0.5"/>
+<ellipse cx="388" cy="557" rx="12" ry="17" fill="var(--card)" stroke="var(--muted)" stroke-width="0.5"/>
+<circle cx="300" cy="572" r="7" fill="var(--card)" stroke="var(--muted)" stroke-width="0.5"/>
+<rect x="246" y="522" width="10" height="5" fill="var(--card)" stroke="var(--border)" stroke-width="0.5"/>
+<rect x="344" y="522" width="10" height="5" fill="var(--card)" stroke="var(--border)" stroke-width="0.5"/>
+<rect x="270" y="553" width="10" height="5" fill="var(--card)" stroke="var(--border)" stroke-width="0.5"/>
+<rect x="320" y="553" width="10" height="5" fill="var(--card)" stroke="var(--border)" stroke-width="0.5"/>
+</g>
+<g class="c-blue"><circle cx="160" cy="540" r="13" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="th" x="160" y="540" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">5</text></g>
+<line class="leader" x1="173" y1="540" x2="182" y2="540"/>
+<text class="ts" x="40" y="526">⑤ 底盘 + 驱动悬挂</text><text class="ts" x="40" y="542">φ350±0.5 · 基板3</text><text class="ts" x="40" y="558">驱动轮φ58 · 悬挂18</text>
+<g class="c-coral">
+<line class="arr" x1="452" y1="98" x2="452" y2="572" marker-start="url(#arrowhead)" marker-end="url(#arrowhead)"/>
+<text class="th" x="460" y="340" fill="var(--node-text)">φ350 × H79</text><text class="ts" x="460" y="356" fill="var(--node-text-sub)">整机包络</text>
+</g>
+<text class="th" x="40" y="608">BOM 对照表（爆炸序号 ↔ 图号 ↔ 关键尺寸）</text>
+<rect x="40" y="618" width="610" height="180" fill="none" stroke="var(--border)" stroke-width="0.5"/>
+<line x1="40" y1="638" x2="650" y2="638" class="leader"/><line x1="40" y1="658" x2="650" y2="658" class="leader"/><line x1="40" y1="678" x2="650" y2="678" class="leader"/><line x1="40" y1="698" x2="650" y2="698" class="leader"/><line x1="40" y1="718" x2="650" y2="718" class="leader"/><line x1="40" y1="738" x2="650" y2="738" class="leader"/><line x1="40" y1="758" x2="650" y2="758" class="leader"/>
+<line x1="90" y1="618" x2="90" y2="798" class="leader"/><line x1="238" y1="618" x2="238" y2="798" class="leader"/><line x1="330" y1="618" x2="330" y2="798" class="leader"/><line x1="378" y1="618" x2="378" y2="798" class="leader"/>
+<text class="th" x="46" y="632">序号</text><text class="th" x="96" y="632">零件名称</text><text class="th" x="244" y="632">图号</text><text class="th" x="336" y="632">数量</text><text class="th" x="384" y="632">关键尺寸 / 技术要求</text>
+<text class="ts" x="46" y="652">1</text><text class="ts" x="96" y="652">上壳 + 感知模组</text><text class="ts" x="244" y="652">LR8-SEN-005</text><text class="ts" x="336" y="652">1</text><text class="ts" x="384" y="652">H12 · 双目基线60 · 无雷达塔</text>
+<text class="ts" x="46" y="672">2</text><text class="ts" x="96" y="672">主控板 + 电池仓</text><text class="ts" x="244" y="672">LR8-BAT-003</text><text class="ts" x="336" y="672">1</text><text class="ts" x="384" y="672">268×140×22 · 14.4V/6400mAh</text>
+<text class="ts" x="46" y="692">3</text><text class="ts" x="96" y="692">风机 + 尘盒模组</text><text class="ts" x="244" y="692">—</text><text class="ts" x="336" y="692">1</text><text class="ts" x="384" y="692">尘盒400ml · 风机横置 · 层高28</text>
+<text class="ts" x="46" y="712">4</text><text class="ts" x="96" y="712">锥形防缠主刷</text><text class="ts" x="244" y="712">LR8-BRS-002</text><text class="ts" x="336" y="712">1</text><text class="ts" x="384" y="712">刷长265 · 锥度1:1.3 · 双轴承</text>
+<text class="ts" x="46" y="732">5</text><text class="ts" x="96" y="732">双旋转拖布盘</text><text class="ts" x="244" y="732">LR8-MOP-004</text><text class="ts" x="336" y="732">2</text><text class="ts" x="384" y="732">φ110±0.5 · 盘心距140 · 抬升10</text>
+<text class="ts" x="46" y="752">6</text><text class="ts" x="96" y="752">驱动悬挂轮组</text><text class="ts" x="244" y="752">LR8-WHL-006</text><text class="ts" x="336" y="752">2</text><text class="ts" x="384" y="752">φ58 · 悬挂18±0.5 · 引导轮φ22</text>
+<text class="ts" x="46" y="772">7</text><text class="ts" x="96" y="772">底盘总成</text><text class="ts" x="244" y="772">LR8-CHS-001</text><text class="ts" x="336" y="772">1</text><text class="ts" x="384" y="772">φ350±0.5 · 基板3 · 悬崖×4</text>
+<text class="ts" x="46" y="792">8</text><text class="ts" x="96" y="792">基站总成（另图）</text><text class="ts" x="244" y="792">LR8-ST-007</text><text class="ts" x="336" y="792">1</text><text class="ts" x="384" y="792">3.2L集尘 · 宽≤400 · 热水洗</text>
+<text class="ts" x="40" y="808">免责声明：尺寸为设计目标、非1:1生产图，须3D建模与样机验证后冻结；非法律意见，侵权联系删除。</text>
+</svg></div></div></body></html>

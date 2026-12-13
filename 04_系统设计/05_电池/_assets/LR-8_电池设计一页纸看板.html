@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LR-8 电池系统设计 · 一页纸看板</title>
+<style>
+:root{
+  --bg:#f5f7fa; --card:#ffffff; --ink:#1a2233; --sub:#5b6577; --line:#d9e0ea;
+  --blue:#1f4e79; --blue-s:#e8f0f8; --teal:#0f766e; --teal-s:#e3f2ef;
+  --amber:#a16207; --amber-s:#fbf3dc; --red:#b3261e; --red-s:#fbe9e7;
+  --purple:#6b3fa0; --purple-s:#f0e9f7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","微软雅黑",sans-serif;background:var(--bg);color:var(--ink);padding:24px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:22px;font-weight:500;color:var(--blue)}
+.meta{font-size:12px;color:var(--sub);margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi .v{font-size:20px;font-weight:500;color:var(--blue)}
+.kpi .l{font-size:12px;color:var(--sub);margin-top:2px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.sec h2{font-size:15px;font-weight:500;color:var(--blue);margin-bottom:10px;border-left:3px solid var(--blue);padding-left:8px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--blue-s);font-weight:500}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;margin-right:4px}
+.t-blue{background:var(--blue-s);color:var(--blue)} .t-teal{background:var(--teal-s);color:var(--teal)}
+.t-amber{background:var(--amber-s);color:var(--amber)} .t-red{background:var(--red-s);color:var(--red)}
+.t-purple{background:var(--purple-s);color:var(--purple)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.note{background:var(--amber-s);border:1px solid var(--amber);border-radius:8px;padding:12px;font-size:12px;color:var(--amber)}
+.dis{margin-top:16px;font-size:11px;color:var(--sub);border-top:1px solid var(--line);padding-top:10px}
+ul{padding-left:18px;font-size:12px} li{margin:3px 0}
+@media print{body{background:#fff;padding:0}.sec{break-inside:avoid}}
+</style>
+</head>
+<body><div style="background:#fff7e6;border:1px solid #ffa940;color:#613400;padding:10px 14px;margin:10px;font-size:13px;line-height:1.6">⚠️ 免责声明与 AIGC 标识：本资料由 AI 辅助生成（AIGC），为 LR-8 扫地机器人概念的设计目标、计划安排或公开信息整理，不是量产验证、测试结论、认证文件、财务数据或法律意见。内部商业数字已脱敏；文中第三方品牌与产品仅作公开信息对标，与相关权利人无关联、授权或背书。转载或商用前请自行核验并遵守原权利人条款，如涉侵权请联系维护者删除。</div>
+<div class="wrap">
+  <h1>LR-8 电池系统设计 · 一页纸看板</h1>
+  <div class="meta">v1.0 · 2026-12-12 · 依据：竞品官方电气参数 / 欧盟电池法规 2023/1542 / 结构电池仓 / BOM 拆解 · 全部指标为设计目标，非量产验证</div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">92.16Wh</div><div class="l">14.4V / 6400mAh（4S2P 软包）</div></div>
+    <div class="kpi"><div class="v">≤150min</div><div class="l">满充 0→100%（20V/2.5A）</div></div>
+    <div class="kpi"><div class="v">≥220min</div><div class="l">静音续航目标</div></div>
+    <div class="kpi"><div class="v">2027-02-18</div><div class="l">欧盟可拆换强制节点（已前置）</div></div>
+  </div>
+
+  <div class="sec">
+    <h2>核心取舍</h2>
+    <div class="note">能量密度优先：选 NCM 软包 4S2P 塞进 268×140×22mm；安全靠 BMS 五重保护 + 被动散热补，可拆换靠独立仓 + 卡扣单钉补。<b>不做 3min/10% 快充</b>——那要 2C 电流，牺牲循环寿命，与 500 次循环 / 备件 5 年 / 返修 &lt;3% 冲突。</div>
+  </div>
+
+  <div class="grid2">
+    <div class="sec">
+      <h2>电芯与成组</h2>
+      <table>
+        <tr><th>项</th><th>选择</th><th>被否原因</th></tr>
+        <tr><td>化学</td><td>NCM 三元</td><td>LFP：12.8V 平台、能量密度低 15–20%</td></tr>
+        <tr><td>形态</td><td>叠片软包</td><td>21700 圆柱：高 70mm 放不进 22mm 仓</td></tr>
+        <tr><td>成组</td><td>4S2P / 8×3200mAh</td><td>单片 6400mAh：鼓包与一致性风险高</td></tr>
+        <tr><td>供应商</td><td>比亚迪/欣旺达/ATL 三选二</td><td>单一供应商有卡口风险</td></tr>
+      </table>
+    </div>
+    <div class="sec">
+      <h2>BMS 与充电</h2>
+      <table>
+        <tr><th>项</th><th>参数</th></tr>
+        <tr><td>五重保护</td><td>过充 4.25V / 过放 2.80V / 过流 8A / 短路 &lt;100μs / 过温 45℃</td></tr>
+        <tr><td>SOC / SOH</td><td>库仑计+OCV+温补，误差 &lt;5%；SOH 显示到 App</td></tr>
+        <tr><td>充电曲线</td><td>0–80% 恒流 2.5A → 80–100% 涓流 → 补电至 80% 即停</td></tr>
+        <tr><td>热管理</td><td>铝箔被动散热 + NTC×2 + 0.5mm 膨胀间隙</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>2027 可拆换合规（第 11 条）</h2>
+    <table>
+      <tr><th>要求</th><th>LR-8 设计</th><th>状态</th></tr>
+      <tr><td>免专有工具可拆换</td><td>底部独立仓 + 卡扣 + 1 颗市售十字钉 + 防呆导轨，30s 换电</td><td><span class="tag t-teal">2026 首发即满足</span></td></tr>
+      <tr><td>备件供应 ≥5 年</td><td>末台售出后 5 年，纳入售后备件计划</td><td><span class="tag t-teal">已纳入</span></td></tr>
+      <tr><td>软件不得阻断兼容电池</td><td>RFID 校验：白名单全功率 / 合规非白名单降功率 60%+提示 / 电气异常拒充告警</td><td><span class="tag t-amber">需法务复核</span></td></tr>
+      <tr><td>QR 码</td><td>电池包标签含容量/化学体系/批号/回收指引</td><td><span class="tag t-teal">已规划</span></td></tr>
+      <tr><td>数字电池护照</td><td><b>不强制</b>——仅 LMT / &gt;2kWh 工业 / EV 电池适用</td><td><span class="tag t-purple">修正前期口径</span></td></tr>
+    </table>
+  </div>
+
+  <div class="grid2">
+    <div class="sec">
+      <h2>认证与测试</h2>
+      <ul>
+        <li>欧盟：EN 62133-2 送测 · CE/RED · RoHS/REACH/WEEE · EPR</li>
+        <li>美国：UL 2054（四选一） · UL 1017 Ed.11 须绑定电池型号</li>
+        <li>运输：UN 38.3 T1–T8 + Test Summary（清关底线）</li>
+        <li>四层测试：电芯一致性 / 包级安全 / 运输八项 / 整机续航充电换电</li>
+      </ul>
+    </div>
+    <div class="sec">
+      <h2>成本与风险</h2>
+      <ul>
+        <li>¥130–150/包，毛利 25–30%，Pack 国产化 91%</li>
+        <li><span class="tag t-red">高</span>快充致循环不达标 → 分段 CC-CV + 温控降流</li>
+        <li><span class="tag t-red">高</span>兼容电池责任边界 → 降级而非锁定 + 法务复核</li>
+        <li><span class="tag t-amber">中</span>软包鼓包 → 0.5mm 间隙 + 满充上限选项</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>里程碑</h2>
+    <table>
+      <tr><th>P0（0–3月）</th><th>P1（4–8月）</th><th>P2（9–12月）</th><th>P3（13–15月）</th></tr>
+      <tr><td>电芯定点<br>BMS 原理图<br>供应商 UN38.3</td><td>电池包样机<br>IEC 62133-2 送测<br>整机充电联调</td><td>换电结构定型<br>QR 标签<br>500 次循环 + UL 绑定</td><td>2027-02-18 前完成<br>第 11 条合规冻结<br>（早于强制期 2 个月）</td></tr>
+    </table>
+  </div>
+
+  <div class="dis">免责声明：本看板为基于公开资料的推断性设计，全部指标为设计目标而非量产验证值，不构成法律意见；引用资料版权归原作者所有，侵权联系删除；含 AIGC 辅助生成内容，已按平台要求标识。</div>
+</div>
+</body>
+</html>

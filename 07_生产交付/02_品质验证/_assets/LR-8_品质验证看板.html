@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LR-8 品质验证方案看板</title>
+<style>
+  :root{--navy:#1F4E79;--blue:#4472C4;--cyan:#DDEBF7;--grey:#F2F2F2;--line:#D9D9D9;--green:#E2EFDA;--amber:#FFF2CC;--red:#FCE4D6}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#222;background:#FAFBFC;line-height:1.6}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
+  header{border-bottom:3px solid var(--navy);padding-bottom:14px;margin-bottom:22px}
+  h1{font-size:24px;color:var(--navy);margin:0 0 6px}
+  .sub{color:#666;font-size:13px}
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:22px}
+  .kpi{background:var(--muted,#F5F7FA);border-radius:8px;padding:14px}
+  .kpi .lbl{font-size:12px;color:#666}
+  .kpi .val{font-size:22px;color:var(--navy);font-weight:500;margin-top:4px}
+  .kpi .note{font-size:11px;color:#888;margin-top:2px}
+  .section{margin-bottom:26px}
+  .section h2{font-size:16px;color:var(--navy);border-left:4px solid var(--blue);padding-left:10px;margin:0 0 12px}
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
+  th{background:var(--navy);color:#fff;padding:9px 10px;text-align:left;font-weight:500}
+  td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}
+  .crit{background:var(--red)!important;color:#a00}
+  .major{background:var(--amber)!important;color:#854}
+  .minor{background:var(--green)!important;color:#283}
+  .tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;margin-right:4px}
+  .flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 18px}
+  .flow .node{background:var(--cyan);border:1px solid var(--blue);border-radius:8px;padding:8px 12px;font-size:12px;text-align:center}
+  .flow .node b{display:block;color:var(--navy);font-size:13px}
+  .flow .arw{color:var(--blue);font-size:18px}
+  .note-box{background:#FFF9E6;border-left:4px solid #E6A700;padding:12px 14px;font-size:13px;margin:12px 0}
+  footer{border-top:1px solid var(--line);padding-top:14px;color:#888;font-size:12px;margin-top:30px}
+</style>
+</head>
+<body><div style="background:#fff7e6;border:1px solid #ffa940;color:#613400;padding:10px 14px;margin:10px;font-size:13px;line-height:1.6">⚠️ 免责声明与 AIGC 标识：本资料由 AI 辅助生成（AIGC），为 LR-8 扫地机器人概念的设计目标、计划安排或公开信息整理，不是量产验证、测试结论、认证文件、财务数据或法律意见。内部商业数字已脱敏；文中第三方品牌与产品仅作公开信息对标，与相关权利人无关联、授权或背书。转载或商用前请自行核验并遵守原权利人条款，如涉侵权请联系维护者删除。</div>
+<div class="wrap">
+  <header>
+    <h1>LR-8 品质验证方案看板</h1>
+    <div class="sub">量产阶段质量控制体系 · v0.1 评审稿 · 2026-12-13 · 所有指标需样机与产线实测确认</div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">品质门禁</div><div class="val">5 道</div><div class="note">G0–G4</div></div>
+    <div class="kpi"><div class="lbl">检验项总数</div><div class="val">91 项</div><div class="note">IQC/IPQC/FQC/OQC/EOL/ORT</div></div>
+    <div class="kpi"><div class="lbl">直通率目标</div><div class="val">≥95%</div><div class="note">EOL 一次通过</div></div>
+    <div class="kpi"><div class="lbl">出货不良</div><div class="val">≤3000</div><div class="note">DPPM</div></div>
+    <div class="kpi"><div class="lbl">90 天返修</div><div class="val">≤1.5%</div><div class="note">RMA 目标</div></div>
+  </div>
+
+  <div class="section">
+    <h2>量产检验链</h2>
+    <div class="flow">
+      <div class="node"><b>IQC 来料</b>18 项 / AQL</div><span class="arw">→</span>
+      <div class="node"><b>IPQC 制程</b>14 项 / 巡检</div><span class="arw">→</span>
+      <div class="node"><b>EOL 产线</b>16 项 / 9 站</div><span class="arw">→</span>
+      <div class="node"><b>FQC 成品</b>22 项 / 安全</div><span class="arw">→</span>
+      <div class="node"><b>OQC 出货</b>12 项</div><span class="arw">→</span>
+      <div class="node"><b>ORT 抽检</b>9 项</div>
+    </div>
+    <div class="note-box">研发验证回答"设计对不对"，量产质控回答"每一台做得对不对"。本方案属于后者，与 05_测试与验证 的研发阶段测试分工不同。</div>
+  </div>
+
+  <div class="section">
+    <h2>五道品质门禁</h2>
+    <table>
+      <tr><th>门禁</th><th>阶段</th><th>放行条件</th><th>责任人</th><th>失败处置</th></tr>
+      <tr><td>G0</td><td>研发→试产</td><td>关键规格 100% 达标、无 P0 缺陷</td><td>研发总监</td><td>退回研发整改</td></tr>
+      <tr><td>G1</td><td>试产→小批</td><td>试产问题闭环、工艺文件齐备</td><td>品质经理</td><td>暂停放行</td></tr>
+      <tr><td>G2</td><td>小批→量产</td><td>FPY≥95%、无安全缺陷、ORT 通过</td><td>品质+生产经理</td><td>延长小批</td></tr>
+      <tr><td>G3</td><td>批次→出货</td><td>OQC 抽检合格、标签零错误</td><td>OQC 主管</td><td>扣货全检</td></tr>
+      <tr><td>G4</td><td>量产→持续</td><td>季度 ORT 100% 通过、RMA≤1.5%</td><td>质量委员会</td><td>触发 8D</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Critical 级管控项（节选）</h2>
+    <table>
+      <tr><th>ID</th><th>环节</th><th>检验项</th><th>判定标准</th><th>级别</th></tr>
+      <tr><td>IQC-03</td><td>来料</td><td>电池包</td><td>14.4V±0.2V、≥6300mAh、UN38.3 标识</td><td><span class="tag crit">Critical</span></td></tr>
+      <tr><td>IQC-04</td><td>来料</td><td>固态 dToF 雷达</td><td>测距误差≤±2cm，AQL 0 收 1 退</td><td><span class="tag crit">Critical</span></td></tr>
+      <tr><td>IPQC-03</td><td>制程</td><td>雷达标定</td><td>每台标定，误差≤±2cm</td><td><span class="tag crit">Critical</span></td></tr>
+      <tr><td>FQC-18</td><td>成品</td><td>激光安全</td><td>符合 EN 60825-1 / EN 50689 Class 1</td><td><span class="tag crit">Critical</span></td></tr>
+      <tr><td>FQC-19</td><td>成品</td><td>电气安全</td><td>耐压/绝缘符合 LVD / UL 1017</td><td><span class="tag crit">Critical</span></td></tr>
+      <tr><td>FQC-21</td><td>成品</td><td>悬崖防跌落</td><td>100% 防跌落</td><td><span class="tag crit">Critical</span></td></tr>
+      <tr><td>OQC-04</td><td>出货</td><td>警示标签</td><td>认证要求标签齐全，逐字对照包材清单</td><td><span class="tag crit">Critical</span></td></tr>
+      <tr><td>OQC-11</td><td>出货</td><td>电池运输标识</td><td>UN3481 标识正确</td><td><span class="tag crit">Critical</span></td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>尺寸与安全目标（需实测确认）</h2>
+    <table>
+      <tr><th>项目</th><th>设计目标</th><th>检验项</th><th>状态</th></tr>
+      <tr><td>整机高度</td><td>≤79mm</td><td>FQC-04</td><td><span class="tag major">待实测</span></td></tr>
+      <tr><td>整机直径</td><td>φ350±2mm</td><td>FQC-05</td><td><span class="tag major">待实测</span></td></tr>
+      <tr><td>越障高度</td><td>≥3.6cm</td><td>FQC-06 / EOL-08</td><td><span class="tag major">待实测</span></td></tr>
+      <tr><td>爬坡能力</td><td>≥10°</td><td>FQC-07 / EOL-09</td><td><span class="tag major">待实测</span></td></tr>
+      <tr><td>激光安全</td><td>Class 1</td><td>FQC-18</td><td><span class="tag minor">已映射认证</span></td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>品质 KPI</h2>
+    <table>
+      <tr><th>KPI</th><th>目标</th><th>计算方式</th><th>采集点</th><th>责任</th></tr>
+      <tr><td>FPY 直通率</td><td>≥95%</td><td>一次通过数/投入数</td><td>EOL 站</td><td>生产</td></tr>
+      <tr><td>DPPM 出货不良</td><td>≤3000</td><td>不良数/出货数×1e6</td><td>OQC</td><td>品质</td></tr>
+      <tr><td>IQC 批合格率</td><td>≥98%</td><td>合格批/来料批</td><td>IQC</td><td>品质</td></tr>
+      <tr><td>ORT 通过率</td><td>100%</td><td>通过项/抽检项</td><td>ORT</td><td>品质</td></tr>
+      <tr><td>90 天 RMA</td><td>≤1.5%</td><td>返修数/出货数</td><td>售后</td><td>客服</td></tr>
+      <tr><td>8D 关闭率</td><td>≥95%</td><td>按期关闭/总 8D</td><td>品质</td><td>品质</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>量产前校验清单：12 项（已完成 2 / 待确认复核 10）</h2>
+    <table>
+      <tr><th>ID</th><th>检查项</th><th>状态</th><th>责任</th></tr>
+      <tr><td>C01</td><td>IQC 18 项检验规范评审</td><td><span class="tag major">待确认</span></td><td>品质</td></tr>
+      <tr><td>C03</td><td>FQC 尺寸目标值需样机实测</td><td><span class="tag major">待确认</span></td><td>研发</td></tr>
+      <tr><td>C04</td><td>EOL 测试站节拍需产线实测</td><td><span class="tag major">待确认</span></td><td>生产</td></tr>
+      <tr><td>C05</td><td>ORT 样本量与频次需质量委员会确认</td><td><span class="tag major">待确认</span></td><td>品质</td></tr>
+      <tr><td>C07</td><td>法规映射需认证机构复核</td><td><span class="tag major">待复核</span></td><td>法规</td></tr>
+      <tr><td>C10</td><td>包材标签与 OQC 核对表一致</td><td><span class="tag minor">已完成</span></td><td>品质</td></tr>
+      <tr><td>C11</td><td>说明书警示标签齐备</td><td><span class="tag minor">已完成</span></td><td>法规</td></tr>
+    </table>
+  </div>
+
+  <footer>
+    本看板为规划方案，非量产验证报告。引用：包材内容清单、BOM 清单、认证要求、可靠性测试计划、硬件测试计划、软件测试报告。所有尺寸/节拍/KPI 目标需样机与产线实测确认。
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LR-8 软件架构与算法流程图册</title>
+<style>
+  :root{
+    --foreground:#1a1f27; --muted-foreground:#5c6673; --card:#ffffff;
+    --border:#c8ced6; --secondary:#f3f5f9;
+    --viz-1:#2e6fbf; --viz-6:#b07d0a; --viz-7:#33823a; --viz-8:#bf3a2b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:var(--foreground);background:#fff;max-width:900px;margin:auto;padding:28px 32px;line-height:1.5}
+  h1{font-size:21px;font-weight:600;color:#1a3a6b}
+  .lead{font-size:12px;color:var(--muted-foreground);margin:6px 0 20px}
+  .fig{margin:26px 0 34px;border-top:1px solid var(--border);padding-top:18px}
+  .fig h2{font-size:15px;font-weight:600;color:#1a3a6b;margin-bottom:6px}
+  .fig p{font-size:12px;color:var(--muted-foreground);margin-bottom:12px}
+  svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--border);border-radius:12px;padding:8px}
+  text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+  .th{font-size:14px;font-weight:500}
+  .ts{font-size:12px;font-weight:400}
+  .box{fill:var(--secondary);stroke:var(--border)}
+  .arr{stroke-width:1.5;fill:none}
+  .c-blue{--node-bg:#e9f1fe;--node-border:#3b6fc4;--node-text:#1a4a94;--node-text-sub:#3d6299}
+  .c-teal{--node-bg:#e3f4ef;--node-border:#1f8a73;--node-text:#146454;--node-text-sub:#3a7a6a}
+  .c-amber{--node-bg:#fdf3df;--node-border:#b07d0a;--node-text:#8a6209;--node-text-sub:#9c7532}
+  .c-green{--node-bg:#e9f6e9;--node-border:#33823a;--node-text:#256b25;--node-text-sub:#4a8a4a}
+  .c-red{--node-bg:#fdeaea;--node-border:#bf3a2b;--node-text:#922b21;--node-text-sub:#a95049}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .foot{margin-top:30px;padding:12px 14px;background:#fbf6f5;border:1px solid #e6cfcc;border-radius:8px;font-size:11px;color:var(--muted-foreground)}
+  @media print{body{padding:0;max-width:none}.fig{break-inside:avoid}svg{border:none}}
+</style>
+</head>
+<body><div style="background:#fff7e6;border:1px solid #ffa940;color:#613400;padding:10px 14px;margin:10px;font-size:13px;line-height:1.6">⚠️ 免责声明与 AIGC 标识：本资料由 AI 辅助生成（AIGC），为 LR-8 扫地机器人概念的设计目标、计划安排或公开信息整理，不是量产验证、测试结论、认证文件、财务数据或法律意见。内部商业数字已脱敏；文中第三方品牌与产品仅作公开信息对标，与相关权利人无关联、授权或背书。转载或商用前请自行核验并遵守原权利人条款，如涉侵权请联系维护者删除。</div>
+<h1>LR-8 扫地机器人 · 软件架构与算法流程图册</h1>
+<p class="lead">对应《LR-8软件设计说明.md》与接口示例工程 · 数据截止 2026-12 · 共 1 张架构图 + 3 张算法流程图</p>
+
+<div class="fig">
+<h2>图 1 · 软件六层架构（含横切安全链）</h2>
+<p>控制自上而下、数据自下而上；L2 感知融合与 L4 决策规划为差异化核心层，横切安全链贯穿 L1–L6。</p>
+<svg viewBox="0 0 680 512" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>LR-8 软件六层架构</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text class="th" x="40" y="38" fill="var(--foreground)">LR-8 软件架构 · 六层 + 横切安全链</text>
+<text class="ts" x="40" y="58" fill="var(--muted-foreground)">★ 为差异化核心层 · 控制自上而下，数据自下而上</text>
+<g class="c-blue"><rect x="40" y="78" width="110" height="50" rx="9" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="th" x="95" y="98" text-anchor="middle" fill="var(--node-text)">L6 交互安全</text><text class="ts" x="95" y="116" text-anchor="middle" fill="var(--node-text-sub)">云 / AI 域</text></g>
+<rect class="box" x="162" y="78" width="138" height="50" rx="8" stroke-width="0.5"/><text class="ts" x="231" y="103" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">App/语音/小程序</text>
+<rect class="box" x="310" y="78" width="138" height="50" rx="8" stroke-width="0.5"/><text class="ts" x="379" y="103" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">EN 18031 安全</text>
+<rect class="box" x="458" y="78" width="138" height="50" rx="8" stroke-width="0.5"/><text class="ts" x="527" y="103" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">隐私 / CRA 响应</text>
+<g class="c-blue"><rect x="40" y="136" width="110" height="50" rx="9" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="th" x="95" y="156" text-anchor="middle" fill="var(--node-text)">L5 应用服务</text><text class="ts" x="95" y="174" text-anchor="middle" fill="var(--node-text-sub)">AI 域</text></g>
+<rect class="box" x="162" y="136" width="138" height="50" rx="8" stroke-width="0.5"/><text class="ts" x="231" y="161" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">清洁策略引擎</text>
+<rect class="box" x="310" y="136" width="138" height="50" rx="8" stroke-width="0.5"/><text class="ts" x="379" y="161" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">基站联动 / 养护</text>
+<rect class="box" x="458" y="136" width="138" height="50" rx="8" stroke-width="0.5"/><text class="ts" x="527" y="161" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">OTA / 诊断 / 日志</text>
+<g class="c-teal"><rect x="40" y="194" width="110" height="50" rx="9" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="th" x="95" y="214" text-anchor="middle" fill="var(--node-text)">L4 决策规划★</text><text class="ts" x="95" y="232" text-anchor="middle" fill="var(--node-text-sub)">AI 域</text></g>
+<rect class="box" x="162" y="194" width="138" height="50" rx="8" stroke-width="0.5"/><text class="ts" x="231" y="219" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">任务调度 / 状态机</text>
+<rect class="box" x="310" y="194" width="138" height="50" rx="8" stroke-width="0.5"/><text class="ts" x="379" y="219" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">全局 + 局部规划</text>
+<rect class="box" x="458" y="194" width="138" height="50" rx="8" stroke-width="0.5"/><text class="ts" x="527" y="219" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">语义避障决策</text>
+<g class="c-blue"><rect x="40" y="252" width="110" height="50" rx="9" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="th" x="95" y="272" text-anchor="middle" fill="var(--node-text)">L3 定位建图</text><text class="ts" x="95" y="290" text-anchor="middle" fill="var(--node-text-sub)">AI 域</text></g>
+<rect class="box" x="162" y="252" width="138" height="50" rx="8" stroke-width="0.5"/><text class="ts" x="231" y="277" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">雷达融合 SLAM</text>
+<rect class="box" x="310" y="252" width="138" height="50" rx="8" stroke-width="0.5"/><text class="ts" x="379" y="277" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">语义地图</text>
+<rect class="box" x="458" y="252" width="138" height="50" rx="8" stroke-width="0.5"/><text class="ts" x="527" y="277" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">多楼层 / 重定位</text>
+<g class="c-teal"><rect x="40" y="310" width="110" height="50" rx="9" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="th" x="95" y="330" text-anchor="middle" fill="var(--node-text)">L2 感知融合★</text><text class="ts" x="95" y="348" text-anchor="middle" fill="var(--node-text-sub)">AI 域</text></g>
+<rect class="box" x="162" y="310" width="138" height="50" rx="8" stroke-width="0.5"/><text class="ts" x="231" y="335" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">dToF点云/里程计</text>
+<rect class="box" x="310" y="310" width="138" height="50" rx="8" stroke-width="0.5"/><text class="ts" x="379" y="335" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">双目RGB + 3D ToF</text>
+<rect class="box" x="458" y="310" width="138" height="50" rx="8" stroke-width="0.5"/><text class="ts" x="527" y="335" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">端侧 VLM 语义分割</text>
+<g class="c-blue"><rect x="40" y="368" width="110" height="50" rx="9" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="th" x="95" y="388" text-anchor="middle" fill="var(--node-text)">L1 硬件抽象</text><text class="ts" x="95" y="406" text-anchor="middle" fill="var(--node-text-sub)">控制域</text></g>
+<rect class="box" x="162" y="368" width="138" height="50" rx="8" stroke-width="0.5"/><text class="ts" x="231" y="393" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">雷达/视觉/IMU</text>
+<rect class="box" x="310" y="368" width="138" height="50" rx="8" stroke-width="0.5"/><text class="ts" x="379" y="393" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">电机/风机/水泵</text>
+<rect class="box" x="458" y="368" width="138" height="50" rx="8" stroke-width="0.5"/><text class="ts" x="527" y="393" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">电池/基站/悬崖</text>
+<rect class="box" x="40" y="432" width="556" height="42" rx="10" stroke-width="0.5"/><text class="ts" x="318" y="453" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">横切链：安全启动 → 验签 → 加密 → 鉴权 → 漏洞响应(24h) → 审计日志（贯穿 L1–L6）</text>
+<text class="ts" x="40" y="496" fill="var(--muted-foreground)">双域隔离：RTOS 控制域(硬实时 1kHz) ｜ Linux AI 域(推理/地图)；核心层 L2/L4 决定避障成败</text>
+</svg>
+</div>
+
+<div class="fig">
+<h2>图 2 · 避障决策主流程（含低置信度降级）</h2>
+<p>感知→同步→前融合→VLM 语义分割→置信度判定；低置信度回退纯几何避障而非停止，根治"重定位时避障失效"差评。</p>
+<svg viewBox="0 0 680 664" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>避障决策主流程</title>
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text class="th" x="40" y="36" fill="var(--foreground)">算法流程 ① · 避障决策主流程（含低置信度降级）</text>
+<g class="c-blue"><rect x="250" y="56" width="180" height="46" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="th" x="340" y="79" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">多源感知输入</text></g>
+<text class="ts" x="340" y="116" text-anchor="middle" fill="var(--muted-foreground)">dToF · 双目RGB · 3D ToF · IMU</text>
+<line x1="340" y1="106" x2="340" y2="130" class="arr" stroke="var(--viz-1)" marker-end="url(#ah2)"/>
+<g class="c-blue"><rect x="230" y="132" width="220" height="46" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="ts" x="340" y="155" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">时间同步 + 几何前融合 → 占据栅格</text></g>
+<line x1="340" y1="178" x2="340" y2="200" class="arr" stroke="var(--viz-1)" marker-end="url(#ah2)"/>
+<g class="c-blue"><rect x="230" y="202" width="220" height="46" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="ts" x="340" y="225" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">端侧 VLM 语义分割 → 类别 + 置信度</text></g>
+<line x1="340" y1="248" x2="340" y2="266" class="arr" stroke="var(--viz-1)" marker-end="url(#ah2)"/>
+<polygon points="340,266 466,300 340,334 214,300" fill="var(--card)" stroke="var(--border)" stroke-width="0.5"/><text class="ts" x="340" y="294" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">置信度≥0.6</text><text class="ts" x="340" y="310" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">且定位正常？</text>
+<text class="ts" x="196" y="288" text-anchor="middle" fill="var(--muted-foreground)">否</text><text class="ts" x="484" y="288" text-anchor="middle" fill="var(--muted-foreground)">是</text>
+<polyline points="214,300 150,300 150,352" fill="none" stroke="var(--viz-6)" stroke-width="1.5" marker-end="url(#ah2)"/>
+<polyline points="466,300 530,300 530,352" fill="none" stroke="var(--viz-1)" stroke-width="1.5" marker-end="url(#ah2)"/>
+<g class="c-amber"><rect x="45" y="354" width="210" height="56" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="th" x="150" y="374" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">降级：纯几何避障</text><text class="ts" x="150" y="393" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">避障不停摆 · 保守膨胀</text></g>
+<g class="c-blue"><rect x="425" y="354" width="210" height="56" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="th" x="530" y="374" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">语义软约束注入</text><text class="ts" x="530" y="393" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">可跨越降代价 · 线缆绕行</text></g>
+<polyline points="150,410 150,432 300,432 320,452" fill="none" stroke="var(--viz-6)" stroke-width="1.5" marker-end="url(#ah2)"/>
+<polyline points="530,410 530,432 380,432 360,452" fill="none" stroke="var(--viz-1)" stroke-width="1.5" marker-end="url(#ah2)"/>
+<g class="c-blue"><rect x="230" y="454" width="220" height="46" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="ts" x="340" y="477" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">全局路径 + DWA 局部规划</text></g>
+<line x1="340" y1="500" x2="340" y2="522" class="arr" stroke="var(--viz-1)" marker-end="url(#ah2)"/>
+<g class="c-blue"><rect x="230" y="524" width="220" height="46" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="ts" x="340" y="547" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">下发 cmd_vel（带 deadline）</text></g>
+<line x1="340" y1="570" x2="340" y2="592" class="arr" stroke="var(--viz-1)" marker-end="url(#ah2)"/>
+<g class="c-amber"><rect x="230" y="594" width="220" height="46" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="ts" x="340" y="617" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">看门狗：超时 → STOP/RECOVERY</text></g>
+<text class="ts" x="40" y="660" fill="var(--muted-foreground)">关键决策：置信度低时回退几何避障而非停止，根治"重定位时避障失效"这一高频差评</text>
+</svg>
+</div>
+
+<div class="fig">
+<h2>图 3 · SLAM 定位与重定位逻辑</h2>
+<p>因子图紧耦合雷达/里程计/IMU，按定位质量三分支处置；LOST 时原地旋转重定位且避障保持在线。</p>
+<svg viewBox="0 0 680 520" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>SLAM 定位与重定位</title>
+<defs><marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text class="th" x="40" y="36" fill="var(--foreground)">算法流程 ② · SLAM 定位与重定位逻辑</text>
+<g class="c-blue"><rect x="60" y="56" width="150" height="46" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="ts" x="135" y="79" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">dToF 扫描匹配</text></g>
+<g class="c-blue"><rect x="265" y="56" width="150" height="46" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="ts" x="340" y="79" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">轮速里程计</text></g>
+<g class="c-blue"><rect x="470" y="56" width="150" height="46" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="ts" x="545" y="79" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">IMU 预积分</text></g>
+<polyline points="135,102 135,120 340,120 340,136" fill="none" stroke="var(--viz-1)" stroke-width="1.5" marker-end="url(#ah3)"/>
+<line x1="340" y1="102" x2="340" y2="136" stroke="var(--viz-1)" stroke-width="1.5" marker-end="url(#ah3)"/>
+<polyline points="545,102 545,120 340,120" fill="none" stroke="var(--viz-1)" stroke-width="1.5"/>
+<g class="c-teal"><rect x="210" y="138" width="260" height="46" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="ts" x="340" y="161" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">因子图紧耦合优化 → 位姿 + 定位质量</text></g>
+<line x1="340" y1="184" x2="340" y2="206" class="arr" stroke="var(--viz-1)" marker-end="url(#ah3)"/>
+<polygon points="340,206 452,238 340,270 228,238" fill="var(--card)" stroke="var(--border)" stroke-width="0.5"/><text class="ts" x="340" y="232" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">定位质量</text><text class="ts" x="340" y="250" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">判定</text>
+<polyline points="228,238 130,238 130,296" fill="none" stroke="var(--viz-7)" stroke-width="1.5" marker-end="url(#ah3)"/><text class="ts" x="176" y="232" text-anchor="middle" fill="var(--muted-foreground)">GOOD</text>
+<line x1="340" y1="270" x2="340" y2="296" stroke="var(--viz-6)" stroke-width="1.5" marker-end="url(#ah3)"/><text class="ts" x="360" y="286" text-anchor="middle" fill="var(--muted-foreground)">DEGRADED</text>
+<polyline points="452,238 550,238 550,296" fill="none" stroke="var(--viz-8)" stroke-width="1.5" marker-end="url(#ah3)"/><text class="ts" x="504" y="232" text-anchor="middle" fill="var(--muted-foreground)">LOST</text>
+<g class="c-green"><rect x="40" y="298" width="180" height="56" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="th" x="130" y="318" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">正常导航</text><text class="ts" x="130" y="337" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">全速 · 语义避障</text></g>
+<g class="c-amber"><rect x="250" y="298" width="180" height="56" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="th" x="340" y="318" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">降速不停止</text><text class="ts" x="340" y="337" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">避障保持在线</text></g>
+<g class="c-red"><rect x="460" y="298" width="180" height="56" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="th" x="550" y="318" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">原地旋转重定位</text><text class="ts" x="550" y="337" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">避障仍工作</text></g>
+<line x1="340" y1="354" x2="340" y2="382" stroke="var(--viz-8)" stroke-width="1.5" marker-end="url(#ah3)"/>
+<g class="c-blue"><rect x="240" y="384" width="200" height="46" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="ts" x="340" y="407" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">楼层匹配 + 地图特征比对</text></g>
+<polygon points="340,448 444,470 340,492 236,470" fill="var(--card)" stroke="var(--border)" stroke-width="0.5"/><text class="ts" x="340" y="464" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">重定位成功？</text>
+<polyline points="236,470 150,470 150,448" fill="none" stroke="var(--viz-7)" stroke-width="1.5" marker-end="url(#ah3)"/><text class="ts" x="196" y="464" text-anchor="middle" fill="var(--muted-foreground)">是→恢复导航</text>
+<polyline points="444,470 530,470 530,448" fill="none" stroke="var(--viz-8)" stroke-width="1.5" marker-end="url(#ah3)"/><text class="ts" x="486" y="464" text-anchor="middle" fill="var(--muted-foreground)">超时→呼叫用户</text>
+<text class="ts" x="40" y="512" fill="var(--muted-foreground)">关键设计：IMU 补偿姿态漂移（对标 OTA 后建图错乱）；搬运后 ≥3 层地图自动匹配，不"凭空识别家具"</text>
+</svg>
+</div>
+
+<div class="fig">
+<h2>图 4 · OTA A/B 分区与自动回滚决策</h2>
+<p>下载→验签→写非活动分区→切指针→启动监控；异常自动回滚稳定区并广播 ROLLBACK，规划器同步切保守策略。</p>
+<svg viewBox="0 0 680 560" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>OTA A/B 回滚决策</title>
+<defs><marker id="ah4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text class="th" x="40" y="36" fill="var(--foreground)">算法流程 ③ · OTA A/B 分区与自动回滚决策</text>
+<g class="c-blue"><rect x="60" y="56" width="160" height="46" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="ts" x="140" y="79" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">下载固件（断点续传）</text></g>
+<line x1="220" y1="79" x2="248" y2="79" class="arr" stroke="var(--viz-1)" marker-end="url(#ah4)"/>
+<g class="c-blue"><rect x="250" y="56" width="160" height="46" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="ts" x="330" y="79" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">RSA/ECDSA 验签</text></g>
+<line x1="410" y1="79" x2="438" y2="79" class="arr" stroke="var(--viz-1)" marker-end="url(#ah4)"/>
+<g class="c-blue"><rect x="440" y="56" width="180" height="46" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="ts" x="530" y="79" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">写入非活动分区 B</text></g>
+<line x1="330" y1="102" x2="330" y2="124" class="arr" stroke="var(--viz-1)" marker-end="url(#ah4)"/>
+<polygon points="330,126 446,158 330,190 214,158" fill="var(--card)" stroke="var(--border)" stroke-width="0.5"/><text class="ts" x="330" y="152" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">验签通过？</text>
+<polyline points="214,158 120,158 120,214" fill="none" stroke="var(--viz-8)" stroke-width="1.5" marker-end="url(#ah4)"/><text class="ts" x="164" y="152" text-anchor="middle" fill="var(--muted-foreground)">否</text>
+<g class="c-red"><rect x="40" y="216" width="160" height="46" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="ts" x="120" y="239" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">丢弃 · 保持原版</text></g>
+<line x1="330" y1="190" x2="330" y2="214" class="arr" stroke="var(--viz-1)" marker-end="url(#ah4)"/><text class="ts" x="350" y="206" text-anchor="middle" fill="var(--muted-foreground)">是</text>
+<g class="c-blue"><rect x="230" y="216" width="200" height="46" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="ts" x="330" y="239" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">切换启动指针 → B 区</text></g>
+<line x1="330" y1="262" x2="330" y2="286" class="arr" stroke="var(--viz-1)" marker-end="url(#ah4)"/>
+<g class="c-teal"><rect x="210" y="288" width="240" height="46" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="ts" x="330" y="311" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">启动后监控 N 分钟（灰度 1%→100%）</text></g>
+<line x1="330" y1="334" x2="330" y2="356" class="arr" stroke="var(--viz-1)" marker-end="url(#ah4)"/>
+<polygon points="330,356 470,390 330,424 190,390" fill="var(--card)" stroke="var(--border)" stroke-width="0.5"/><text class="ts" x="330" y="384" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">崩溃 / 看门狗复位</text><text class="ts" x="330" y="402" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">/ 传感器异常？</text>
+<polyline points="190,390 110,390 110,448" fill="none" stroke="var(--viz-8)" stroke-width="1.5" marker-end="url(#ah4)"/><text class="ts" x="150" y="384" text-anchor="middle" fill="var(--muted-foreground)">是</text>
+<polyline points="470,390 570,390 570,448" fill="none" stroke="var(--viz-7)" stroke-width="1.5" marker-end="url(#ah4)"/><text class="ts" x="520" y="384" text-anchor="middle" fill="var(--muted-foreground)">否</text>
+<g class="c-red"><rect x="30" y="450" width="160" height="60" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="th" x="110" y="470" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">自动回滚 A 区</text><text class="ts" x="110" y="490" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">广播 ROLLBACK</text></g>
+<g class="c-green"><rect x="490" y="450" width="160" height="60" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/><text class="th" x="570" y="470" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">标记 APPLIED</text><text class="ts" x="570" y="490" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">放量下一批</text></g>
+<line x1="110" y1="510" x2="110" y2="534" class="arr" stroke="var(--viz-8)"/>
+<text class="ts" x="40" y="546" fill="var(--muted-foreground)">规划器收 ROLLBACK → 切 RECOVERY 降速保守策略（根治"更新后原地转圈/地图画错"）</text>
+</svg>
+</div>
+
+<div class="foot">口径提醒：本图册为基于公开调研与 LR-8 方案的推断性设计，非已验证实现；避障≥90%、回滚成功率等为内部目标，需样机与灰度数据验证。AIGC 辅助生成，侵权联系删除。</div>
+</body>
+</html>

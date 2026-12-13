@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>扫地机器人欧洲市场 · 一页纸战略看板</title>
+<style>
+  :root{
+    --navy:#1F3864; --blue:#2E5C9A; --ink:#1a1a1a; --muted:#5a6472;
+    --line:#d9dfeb; --paper:#ffffff; --bg:#eef2f8;
+    --red:#c0392b; --redbg:#fdecea; --amber:#b8860b; --amberbg:#fff6e0;
+    --green:#1e7a4d; --greenbg:#e6f4ec; --soft:#f5f8fc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei","PingFang SC",-apple-system,sans-serif;background:var(--bg);color:var(--ink);padding:24px;line-height:1.5}
+  .board{max-width:1200px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(31,56,100,.08)}
+  header{background:var(--navy);color:#fff;padding:20px 28px}
+  header h1{font-size:22px;font-weight:600;letter-spacing:.3px}
+  header .sub{font-size:12px;opacity:.85;margin-top:6px}
+  .headline{background:var(--blue);color:#fff;padding:14px 28px;font-size:14px}
+  .headline b{font-size:15px}
+  section{padding:18px 28px;border-bottom:1px solid var(--line)}
+  section:last-child{border-bottom:none}
+  h2{font-size:13px;color:var(--navy);font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  h2 .num{background:var(--navy);color:#fff;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+  .chain{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+  .chain .step{flex:1;min-width:135px;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:10px 12px;position:relative}
+  .chain .step .t{font-size:11px;color:var(--muted);margin-bottom:4px}
+  .chain .step .d{font-size:12px;font-weight:600;color:var(--navy);line-height:1.35}
+  .chain .arw{display:flex;align-items:center;color:var(--blue);font-size:16px;font-weight:600}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .kpi{border:1px solid var(--line);border-radius:9px;padding:12px 14px;background:var(--soft)}
+  .kpi .big{font-size:19px;font-weight:600;color:var(--navy)}
+  .kpi .lab{font-size:11px;color:var(--muted);margin-top:3px}
+  .kpi .tag{display:inline-block;font-size:10px;padding:1px 7px;border-radius:10px;margin-top:6px}
+  .tag.red{background:var(--redbg);color:var(--red)} .tag.green{background:var(--greenbg);color:var(--green)} .tag.amber{background:var(--amberbg);color:var(--amber)}
+  table{width:100%;border-collapse:collapse;font-size:11.5px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:var(--navy);color:#fff;font-weight:500;font-size:11px}
+  td.c{text-align:center}
+  .bad{background:var(--redbg);color:var(--red);font-weight:600}
+  .warn{background:var(--amberbg);color:var(--amber)}
+  .ok{background:var(--greenbg);color:var(--green)}
+  .brk{font-size:10px;padding:1px 6px;border-radius:9px;background:var(--redbg);color:var(--red);font-weight:600}
+  .matrix{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .quad{border:1px solid var(--line);border-radius:9px;padding:11px 13px}
+  .quad h3{font-size:12px;font-weight:600;margin-bottom:6px}
+  .quad.win{background:var(--greenbg);border-color:#a8d5ba} .quad.win h3{color:var(--green)}
+  .quad.trap{background:var(--redbg);border-color:#f0bdb5} .quad.trap h3{color:var(--red)}
+  .quad.redsea{background:var(--soft)} .quad.redsea h3{color:var(--muted)}
+  .quad.blue{background:#eaf1fb;border-color:#bcd0ee} .quad.blue h3{color:var(--blue)}
+  .quad p{font-size:11px;color:#3a4350;line-height:1.55}
+  .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .act{border-left:4px solid var(--blue);background:var(--soft);border-radius:6px;padding:10px 12px}
+  .act.p0{border-color:var(--red)} .act.p1{border-color:var(--amber)} .act.p2{border-color:var(--green)}
+  .act .ph{font-size:11px;font-weight:600;color:var(--navy);margin-bottom:5px}
+  .act.p0 .ph{color:var(--red)} .act.p1 .ph{color:var(--amber)} .act.p2 .ph{color:var(--green)}
+  .act ul{list-style:none;font-size:11px;line-height:1.7}
+  .act li{padding-left:12px;position:relative}
+  .act li:before{content:"·";position:absolute;left:2px;font-weight:600}
+  footer{padding:12px 28px;background:var(--soft);font-size:10px;color:var(--muted);line-height:1.6}
+  @media print{body{background:#fff;padding:0}.board{box-shadow:none;border:none}section{page-break-inside:avoid}}
+  @media(max-width:820px){.grid2,.grid3,.actions,.matrix{grid-template-columns:1fr}.chain .arw{display:none}}
+</style>
+</head>
+<body><div style="background:#fff7e6;border:1px solid #ffa940;color:#613400;padding:10px 14px;margin:10px;font-size:13px;line-height:1.6">⚠️ 免责声明与 AIGC 标识：本资料由 AI 辅助生成（AIGC），为 LR-8 扫地机器人概念的设计目标、计划安排或公开信息整理，不是量产验证、测试结论、认证文件、财务数据或法律意见。内部商业数字已脱敏；文中第三方品牌与产品仅作公开信息对标，与相关权利人无关联、授权或背书。转载或商用前请自行核验并遵守原权利人条款，如涉侵权请联系维护者删除。</div>
+<div class="board">
+  <header>
+    <h1>扫地机器人欧洲市场 · 一页纸战略看板</h1>
+    <div class="sub">石头 Roborock / 追觅 Dreame / 科沃斯 ECOVACS　|　数据截止 2026-12　|　由 8 域分析总装 · AI 辅助整理（AIGC）</div>
+  </header>
+  <div class="headline"><b>一句话战略：</b>参数战已结束，体验战刚开始——绕开越障/吸力/雷达三条专利拥挤赛道，用「实测零碰撞 + 8cm 以下低矮 + 基站免维护 + 透明售后」建壁垒。</div>
+
+  <section>
+    <h2><span class="num">1</span>因果链（整份战略的骨架）</h2>
+    <div class="chain">
+      <div class="step"><div class="t">市场机会</div><div class="d">欧洲高增长<br>+ NTF 退货红利</div></div>
+      <div class="arw">→</div>
+      <div class="step"><div class="t">用户痛点</div><div class="d">避障/可靠性/售后<br>均非参数问题</div></div>
+      <div class="arw">→</div>
+      <div class="step"><div class="t">必过要素</div><div class="d">12 道门槛<br>4 道仍未堵上</div></div>
+      <div class="arw">→</div>
+      <div class="step"><div class="t">差异化</div><div class="d">专利与痛点<br>错位处卡位</div></div>
+      <div class="arw">→</div>
+      <div class="step"><div class="t">约束</div><div class="d">BOM 钱在感知/基站<br>专利避三主战场</div></div>
+      <div class="arw">→</div>
+      <div class="step"><div class="t">行动</div><div class="d">P0 堵漏<br>→ P1 卡位 → P2</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>市场机会：值得进，红利在退货</h2>
+    <div class="grid3">
+      <div class="kpi"><div class="big">28→62 亿美元</div><div class="lab">欧洲市场 2025→2035，CAGR 8.4%；2026Q1 增速 +81.4% 全球最快</div><span class="tag green">高增长</span></div>
+      <div class="kpi"><div class="big">58.5%</div><div class="lab">中国品牌欧洲合计份额（2024Q3 为 37.1%），已进入中国同行主导阶段</div><span class="tag amber">对手是中国同行</span></div>
+      <div class="kpi"><div class="big">60–70% NTF</div><div class="lab">海外退货无硬件损坏：清洁不彻底 42% + 基站维护 35% = 预期管理问题</div><span class="tag red">最大结构性机会</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>必过要素：12 道门，4 道突破口</h2>
+    <table>
+      <tr><th>#</th><th>必过要素</th><th>量化门槛</th><th>石头</th><th>追觅</th><th>科沃斯</th><th>突破口</th></tr>
+      <tr><td class="c">4</td><td>机身高度</td><td>≤8cm</td><td class="c ok">7.95cm</td><td class="c ok">7.95cm</td><td class="c bad">95mm</td><td class="c"><span class="brk">★</span></td></tr>
+      <tr><td class="c">5</td><td>防缠绕</td><td>主刷+边刷双防缠绕</td><td class="c ok">达标</td><td class="c warn">缺证据</td><td class="c ok">达标</td><td class="c"><span class="brk">★</span></td></tr>
+      <tr><td class="c">6</td><td>避障可靠性</td><td>实测 ≥90%</td><td class="c bad">6避3</td><td class="c warn">分裂</td><td class="c warn">跳扫</td><td class="c"><span class="brk">核心</span></td></tr>
+      <tr><td class="c">7</td><td>可靠性/返修</td><td>返修率 &lt;3%</td><td class="c warn">损坏反馈</td><td class="c bad">4.8%</td><td class="c warn">漏液</td><td class="c"><span class="brk">核心</span></td></tr>
+      <tr><td class="c">8</td><td>售后兑现</td><td>欧洲 ≤5 工作日</td><td class="c warn">2.0/5</td><td class="c bad">1.8/5</td><td class="c warn">4976件</td><td class="c"><span class="brk">★</span></td></tr>
+      <tr><td class="c">10</td><td>基站免改造</td><td>尺寸/摆放透明</td><td class="c warn">未披露</td><td class="c warn">未披露</td><td class="c warn">未披露</td><td class="c"><span class="brk">★</span></td></tr>
+      <tr><td colspan="7" style="background:var(--soft);color:var(--muted);font-size:10.5px">其余 6 项（防跌落 / 越障 / 门洞宽度 / 多楼层地图 / 拖后烘干 / 集尘免维护）三家基本拉齐 = 入场券，做到即可、不过度投入。越障 8.8cm 属容量过剩（合规新房门槛仅 1–2cm），勿当新房卖点。</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span>差异化：在专利与痛点的错位处卡位</h2>
+    <div class="matrix">
+      <div class="quad win"><h3>✓ 机会窗口（痛点高 · 专利薄）</h3><p><b>避障可靠性</b>：差评第一因、专利稀薄 → 转向"实测零碰撞/每100㎡干预次数"。<br><b>基站免维护</b>：NTF 退货 35%、专利低密度 → 防堵防霉+透明维护周期。<br><b>低矮通过</b>：科沃斯 95mm 硬短板、无人布局 → 压到 8cm 以下。<br><b>木地板养护液</b>：仅追觅刚规划 → 空白卡位。</p></div>
+      <div class="quad trap"><h3>✕ 陷阱区（营销热 · 真实需求低）</h3><p><b>越障 8.8cm</b>：三家最密集（追觅含多国同族），但德国新标准门槛仅 10mm、西班牙禁小台阶——主要服务老房，当新房卖点易被质疑虚标。<br><b>Pa 数字军备 / 500㎡ 宣传</b>：参数已拉齐，静态续航与 PowerBoost 任务覆盖不可混算。</p></div>
+      <div class="quad redsea"><h3>≈ 红海真壁垒（已被占，需避开）</h3><p><b>洗地</b>：科沃斯底层发明 CN114983290B，专利+产品+司法三重验证，勿硬碰。<br><b>雷达导航</b>：石头编码激光 CN122283731A + 美国同族，最系统。<br><b>动力马达</b>：追觅 20 万转平台，清洁力实测已近天花板。</p></div>
+      <div class="quad blue"><h3>$ 钱该投哪（BOM × 毛利一致）</h3><p>入门→旗舰 BOM 差 ¥944，感知 +¥396、基站 +¥303 占约 <b>74%</b>。<br>3D视觉/雷达毛利 <b>40–48%</b>，结构件 &lt;11%、代工 5–8%。<br>→ 投感知与基站，既踩中用户痛点、又落在毛利最厚段：<b>用户价值与商业价值一致</b>。高端 SLAM 芯片进口依赖 68% 是唯一硬卡口。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">5</span>行动路线：按 ROI 排序，先堵漏再卡位</h2>
+    <div class="actions">
+      <div class="act p0"><div class="ph">P0 · 堵漏（最高 ROI，无需新硬件）</div><ul>
+        <li>可靠性与售后列一号 KPI：避障实测达标 + OTA 回归测试 + 稳定版回滚 + 欧洲本地 5 日响应</li>
+        <li>宣传口径改革：Pa/cm/500㎡ 按真实场景标注，"识别 N 种物体"改为"每 100㎡ 人工干预次数"</li>
+      </ul></div>
+      <div class="act p1"><div class="ph">P1 · 卡位（建立差异壁垒）</div><ul>
+        <li>机身压到 8cm 以下 + 防缠绕主刷做实 + 公开结构证据</li>
+        <li>基站免维护：防堵/防霉 + 透明维护周期 + 木地板养护液卡位</li>
+        <li>进入避障/基站/低矮前做 FTO 检索，备"无效+反诉"预案</li>
+      </ul></div>
+      <div class="act p2"><div class="ph">P2 · 布局（规模与防御）</div><ul>
+        <li>价格带卡 €500–1000，留促销弹药；优先德国（5.63 亿美元最大市场）</li>
+        <li>专利从"数量"转向"稳定性 + 海外同族布局"</li>
+        <li>把 NTF 红利做成开箱配网→预期管理→售后指引的标准流程</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <footer>
+    <b>口径声明</b>：份额出货量≠销额≠渠道份额，全文并列"两家第一"；标称与实测分列；差评率/返修率为中国市场口径不代表欧洲；专利法律状态为 2026-12 快照，FTO 与商用前需到 CNIPA 复核，本报告不构成法律意见。<br>
+    <b>AIGC / 免责声明</b>：本看板由 AI 辅助整理生成，数据来自公开渠道，非官方数据、不代表品牌立场、不构成购买或投资建议；事实数据版权归原权利人，侵权联系删除。配套：《产品定义与竞争战略报告.md》《必过要素规格表.xlsx》。
+  </footer>
+</div>
+</body>
+</html>

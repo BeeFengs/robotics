@@ -1,0 +1,114 @@
+<svg viewBox="0 0 680 540" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<!-- ⚠️ 免责声明与 AIGC 标识：本资料由 AI 辅助生成（AIGC），为 LR-8 扫地机器人概念的设计目标、计划安排或公开信息整理，不是量产验证、测试结论、认证文件、财务数据或法律意见。内部商业数字已脱敏；文中第三方品牌与产品仅作公开信息对标，与相关权利人无关联、授权或背书。转载或商用前请自行核验并遵守原权利人条款，如涉侵权请联系维护者删除。 -->
+<title>PWR-01 电源与充电</title><desc>20VDC 充电输入 → 分段 CC-CV → 14.4V 电池 → 五路电压轨</desc>
+<defs><marker id="ah1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+<text x="40" y="30" font-size="14" font-weight="600" fill="var(--foreground)">PWR-01 电源与充电</text>
+<text x="40" y="48" font-size="11" fill="var(--muted-foreground)">充电、电池管理、电源分配与保护；所有电压轨为设计目标</text>
+<line x1="40" y1="56" x2="640" y2="56" stroke="var(--border)" stroke-width="1"/>
+<rect x="45" y="78" width="116" height="52" rx="4" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<circle cx="53" cy="104" r="2.5" fill="var(--border)"/>
+<circle cx="153" cy="104" r="2.5" fill="var(--border)"/>
+<text x="61" y="96" font-size="11" font-weight="600" fill="var(--foreground)">J1</text>
+<text x="61" y="112" font-size="11" fill="var(--muted-foreground)">充电触点 20VDC/2.5A</text>
+<line x1="161" y1="104" x2="180" y2="104" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+<text x="162" y="96" font-size="11" fill="var(--foreground)">VBAT_IN</text>
+
+<path d="M180 96L194 104L180 112Z" fill="var(--border)" stroke="var(--muted-foreground)" stroke-width="1"/>
+<line x1="194" y1="95" x2="194" y2="113" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+<text x="180" y="90" font-size="11" fill="var(--foreground)">D1 防反接</text>
+<line x1="196" y1="104" x2="222" y2="104" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+
+<rect x="222" y="98" width="30" height="12" rx="2" fill="var(--card)" stroke="var(--muted-foreground)" stroke-width="1"/>
+<text x="222" y="92" font-size="11" fill="var(--foreground)">F1</text>
+<text x="256" y="108" font-size="11" fill="var(--muted-foreground)">2.5A</text>
+
+<line x1="252" y1="104" x2="272" y2="104" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+
+<rect x="272" y="74" width="140" height="62" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="280" y="90" font-size="11" font-weight="600" fill="var(--foreground)">U1</text>
+<text x="280" y="106" font-size="11" fill="var(--foreground)">充电管理</text>
+<text x="280" y="122" font-size="11" fill="var(--muted-foreground)">CC-CV 分段 50W</text>
+<line x1="412" y1="104" x2="430" y2="104" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+
+<line x1="430" y1="92" x2="430" y2="116" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+<line x1="432" y1="96" x2="442" y2="90" stroke="var(--muted-foreground)" stroke-width="1"/>
+<line x1="432" y1="112" x2="442" y2="118" stroke="var(--muted-foreground)" stroke-width="1"/>
+<text x="430" y="84" font-size="11" fill="var(--foreground)">Q1</text>
+<line x1="444" y1="104" x2="468" y2="104" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+<text x="444" y="96" font-size="11" fill="var(--foreground)">VBAT</text>
+
+<rect x="468" y="74" width="172" height="62" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="476" y="90" font-size="11" font-weight="600" fill="var(--foreground)">BT1</text>
+<text x="476" y="106" font-size="11" fill="var(--foreground)">锂电池包</text>
+<text x="476" y="122" font-size="11" fill="var(--muted-foreground)">14.4V/6400mAh 92.16Wh</text>
+<line x1="470" y1="136" x2="380" y2="176" stroke="var(--muted-foreground)" stroke-width="1" fill="none" stroke-dasharray="4 3"/>
+
+<line x1="380" y1="176" x2="330" y2="136" stroke="var(--muted-foreground)" stroke-width="1" fill="none" stroke-dasharray="4 3"/>
+<text x="350" y="172" font-size="11" fill="var(--foreground)">NTC1/NTC2</text>
+
+<line x1="554" y1="136" x2="554" y2="190" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+
+<line x1="554" y1="190" x2="300" y2="190" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+<text x="420" y="184" font-size="11" fill="var(--foreground)">VBAT</text>
+
+<rect x="258" y="200" width="148" height="62" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="266" y="216" font-size="11" font-weight="600" fill="var(--foreground)">U2</text>
+<text x="266" y="232" font-size="11" fill="var(--foreground)">PMIC + DC-DC</text>
+<text x="266" y="248" font-size="11" fill="var(--muted-foreground)">多路轨 / 软启动</text>
+<line x1="406" y1="231" x2="640" y2="231" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+
+<line x1="300" y1="231" x2="300" y2="262" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+
+<rect x="275" y="256" width="30" height="12" rx="2" fill="var(--card)" stroke="var(--muted-foreground)" stroke-width="1"/>
+<text x="275" y="250" font-size="11" fill="var(--foreground)">L1</text>
+<text x="309" y="266" font-size="11" fill="var(--muted-foreground)">VMOT</text>
+
+<line x1="300" y1="262" x2="300" y2="300" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+<text x="250" y="292" font-size="11" fill="var(--foreground)">VMOT</text>
+
+<rect x="240" y="300" width="120" height="42" rx="4" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<circle cx="248" cy="321" r="2.5" fill="var(--border)"/>
+<circle cx="352" cy="321" r="2.5" fill="var(--border)"/>
+<text x="256" y="318" font-size="11" font-weight="600" fill="var(--foreground)">J2</text>
+<text x="256" y="334" font-size="11" fill="var(--muted-foreground)">VMOT 电机岛</text><line x1="406" y1="231" x2="95" y2="352" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+<circle cx="95" cy="352" r="2" fill="var(--border)"/>
+<rect x="45" y="352" width="100" height="50" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="53" y="368" font-size="11" font-weight="600" fill="var(--foreground)">V0P9</text>
+<text x="53" y="384" font-size="11" fill="var(--foreground)">SoC 核心 0.9V</text><line x1="406" y1="231" x2="215" y2="352" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+<circle cx="215" cy="352" r="2" fill="var(--border)"/>
+<rect x="165" y="352" width="100" height="50" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="173" y="368" font-size="11" font-weight="600" fill="var(--foreground)">V1P8</text>
+<text x="173" y="384" font-size="11" fill="var(--foreground)">存储 IO 1.8V</text><line x1="406" y1="231" x2="335" y2="352" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+<circle cx="335" cy="352" r="2" fill="var(--border)"/>
+<rect x="285" y="352" width="100" height="50" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="293" y="368" font-size="11" font-weight="600" fill="var(--foreground)">V3P3</text>
+<text x="293" y="384" font-size="11" fill="var(--foreground)">IO/WiFi 3.3V</text><line x1="406" y1="231" x2="455" y2="352" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+<circle cx="455" cy="352" r="2" fill="var(--border)"/>
+<rect x="405" y="352" width="100" height="50" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="413" y="368" font-size="11" font-weight="600" fill="var(--foreground)">V5</text>
+<text x="413" y="384" font-size="11" fill="var(--foreground)">传感器 5V</text><line x1="406" y1="231" x2="575" y2="352" stroke="var(--muted-foreground)" stroke-width="1" fill="none"/>
+<circle cx="575" cy="352" r="2" fill="var(--border)"/>
+<rect x="525" y="352" width="100" height="50" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="533" y="368" font-size="11" font-weight="600" fill="var(--foreground)">VMOT</text>
+<text x="533" y="384" font-size="11" fill="var(--foreground)">电机 12-14.4V</text><text x="45" y="418" font-size="11" fill="var(--muted-foreground)">V0P9/V1P8：DC-DC；V3P3/V5：独立 LDO，与电机电源隔离，防噪声串扰</text>
+
+<rect x="45" y="426" width="130" height="48" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="53" y="442" font-size="11" font-weight="600" fill="var(--foreground)">U6</text>
+<text x="53" y="458" font-size="11" fill="var(--foreground)">短路保护</text>
+<text x="53" y="474" font-size="11" fill="var(--muted-foreground)">硬件比较器 &lt;100μs</text>
+<rect x="190" y="426" width="130" height="48" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="198" y="442" font-size="11" font-weight="600" fill="var(--foreground)">U7</text>
+<text x="198" y="458" font-size="11" fill="var(--foreground)">RFID 校验</text>
+<text x="198" y="474" font-size="11" fill="var(--muted-foreground)">电池身份识别</text>
+<rect x="335" y="426" width="130" height="48" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="343" y="442" font-size="11" font-weight="600" fill="var(--foreground)">U8</text>
+<text x="343" y="458" font-size="11" fill="var(--foreground)">BMS I2C</text>
+<text x="343" y="474" font-size="11" fill="var(--muted-foreground)">SOC/SOH/温度</text>
+<rect x="480" y="426" width="155" height="48" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="488" y="442" font-size="11" font-weight="600" fill="var(--foreground)">U9</text>
+<text x="488" y="458" font-size="11" fill="var(--foreground)">复位监控</text>
+<text x="488" y="474" font-size="11" fill="var(--muted-foreground)">V0P9/V3P3 时序</text>
+<rect x="40" y="484" width="600" height="44" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+<text x="52" y="503" font-size="11" font-weight="600" fill="var(--foreground)">图号 LR8-PWR-01｜电源与充电｜v1.0 2026-12</text>
+<text x="52" y="520" font-size="11" fill="var(--muted-foreground)">非 1:1 工程图 · 模块级原理图框架 · 需 EDA 细化后投板</text>
+</svg>

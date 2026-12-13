@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>LR-8 软件设计 v1.1 · HMI 对齐查漏补缺</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei",sans-serif;background:#F4F6FA;color:#223; padding:28px; line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:linear-gradient(120deg,#1F3864,#2E5C9A);color:#fff;border-radius:14px;padding:24px 30px;margin-bottom:20px}
+header h1{font-size:23px;margin-bottom:6px}
+header .sub{font-size:13px;opacity:.9}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.card{background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 2px 10px #00000010}
+.card h2{font-size:14px;color:#1F3864;margin-bottom:10px;border-left:4px solid #2E5C9A;padding-left:8px}
+.kpi .num{font-size:30px;font-weight:700;color:#C0504D}
+.kpi .lbl{font-size:12px;color:#666;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th{background:#2E5C9A;color:#fff;padding:7px 8px;text-align:left;font-weight:600}
+td{padding:6px 8px;border-bottom:1px solid #E3E8F0;vertical-align:top}
+tr:nth-child(even) td{background:#F7F9FC}
+td.p{text-align:center;font-weight:700}
+.arw{text-align:center;color:#5B7FB0;font-size:16px}
+.badge{padding:2px 7px;border-radius:10px;font-size:10px;font-weight:600}
+.b-miss{background:#FCE4E4;color:#C0504D} .b-part{background:#FFF2CC;color:#9C7A00}
+tr.miss td:first-child{border-left:3px solid #C0504D}
+tr.part td:first-child{border-left:3px solid #E0B400}
+.pri{padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700;color:#fff}
+.pri-p0{background:#C0504D} .pri-p1{background:#D97B29} .pri-p2{background:#2E5C9A}
+.pri-p3{background:#5B8DB8} .pri-p4{background:#7FA0C4} .pri-p5{background:#AABBD0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4CAF50;margin-right:5px}
+.note{background:#FFF8E1;border-left:4px solid #E0B400;padding:10px 14px;border-radius:6px;font-size:12px;margin:10px 0}
+.mini{font-size:11px;color:#777;margin-top:8px}
+footer{text-align:center;font-size:11px;color:#999;margin-top:24px}
+</style></head><body><div style="background:#fff7e6;border:1px solid #ffa940;color:#613400;padding:10px 14px;margin:10px;font-size:13px;line-height:1.6">⚠️ 免责声明与 AIGC 标识：本资料由 AI 辅助生成（AIGC），为 LR-8 扫地机器人概念的设计目标、计划安排或公开信息整理，不是量产验证、测试结论、认证文件、财务数据或法律意见。内部商业数字已脱敏；文中第三方品牌与产品仅作公开信息对标，与相关权利人无关联、授权或背书。转载或商用前请自行核验并遵守原权利人条款，如涉侵权请联系维护者删除。</div><div class="wrap">
+<header>
+  <h1>LR-8 软件设计 v1.1 · HMI 对齐查漏补缺看板</h1>
+  <div class="sub">软件设计 v1.0 + HMI 详细设计 v1.0（15 维度/113 条） ｜ 把 HMI 的每一个交互意图，落成软件层可执行的状态、引擎、接口与测试</div>
+</header>
+<div class="kpis">
+  <div class="card kpi"><div class="num">15</div><div class="lbl">HMI 维度核对</div></div>
+  <div class="card kpi"><div class="num">10</div><div class="lbl">完全缺失项（已补齐）</div></div>
+  <div class="card kpi"><div class="num">5</div><div class="lbl">部分缺失项（已补齐）</div></div>
+  <div class="card kpi"><div class="num">8</div><div class="lbl">P0 优先级补齐</div></div>
+</div>
+<div class="card" style="margin-bottom:18px">
+  <h2>核心架构：双状态机解耦</h2>
+  
+    <svg viewBox="0 0 660 190" width="100%" style="max-width:660px">
+      <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+        <path d="M0,0 L6,3 L0,6 Z" fill="#5B7FB0"/></marker></defs>
+      <g font-family="Microsoft YaHei,sans-serif" font-size="11" text-anchor="middle">
+        <rect x="8" y="30" width="96" height="40" rx="8" fill="#EAF0F8" stroke="#2E5C9A"/>
+        <text x="56" y="47">任务态 L4</text><text x="56" y="62" font-size="9" fill="#666">机器在做什么</text>
+        <rect x="8" y="110" width="96" height="40" rx="8" fill="#FCE4E4" stroke="#C0504D"/>
+        <text x="56" y="127">交互态 L6</text><text x="56" y="142" font-size="9" fill="#666">用户看到什么</text>
+        <line x1="104" y1="50" x2="250" y2="85" stroke="#5B7FB0" marker-end="url(#a)"/>
+        <line x1="104" y1="130" x2="250" y2="100" stroke="#5B7FB0" marker-end="url(#a)"/>
+        <rect x="252" y="55" width="150" height="70" rx="10" fill="#1F3864"/>
+        <text x="327" y="82" fill="#fff" font-size="12">hmi.state / hmi.intent</text>
+        <text x="327" y="102" fill="#B8CCE8" font-size="9">双状态机映射解耦</text>
+        <line x1="402" y1="90" x2="450" y2="90" stroke="#5B7FB0" marker-end="url(#a)"/>
+        <rect x="452" y="30" width="96" height="40" rx="8" fill="#EAF0F8" stroke="#2E5C9A"/>
+        <text x="500" y="47">灯语引擎</text><text x="500" y="62" font-size="9" fill="#666">P0–P5 仲裁</text>
+        <rect x="452" y="110" width="96" height="40" rx="8" fill="#EAF0F8" stroke="#2E5C9A"/>
+        <text x="500" y="127">声音引擎</text><text x="500" y="142" font-size="9" fill="#666">安全音例外</text>
+        <text x="330" y="180" font-size="9" fill="#888">新增纯交互态：PAUSED / PAIRING / DND / PRIVACY（不改任务态）</text>
+      </g>
+    </svg>
+</div>
+<div class="card" style="margin-bottom:18px">
+  <h2>查漏补缺对照总表（15 维度）</h2>
+  <div class="note">v1.0 把交互压成 §8 一句话；v1.1 新增 §8A 交互软件设计专章 + 规格表 6 个工作表，逐项补齐下列缺口。</div>
+  <table><thead><tr><th>HMI 维度</th><th>v1.0 软件现状</th><th>缺口</th><th>v1.1 补齐落点</th><th>优先级</th></tr></thead>
+  <tbody><tr class='part'><td>设计原则</td><td>§1 有隐私与成本纪律，但无交互原则到软件的系统映射</td><td><span class='badge b-part'>部分缺失</span></td><td>新增 §8.1 交互设计原则→软件约束映射表</td><td class='p'>P1</td></tr>
+<tr class='miss'><td>用户画像</td><td>无用户画像概念，软件按功能而非用户分群</td><td><span class='badge b-miss'>缺失</span></td><td>新增 §8.2 画像→软件策略（长辈模式、宠物模式、隐私模式的触发）</td><td class='p'>P1</td></tr>
+<tr class='part'><td>使用场景</td><td>§6 任务状态机覆盖清扫主链，缺暂停态/勿扰态/基站维护态的显式定义</td><td><span class='badge b-part'>部分缺失</span></td><td>§8.4 交互状态机补齐 PAUSED/DND/PRIVACY/PAIRING/FAULT 五态</td><td class='p'>P0</td></tr>
+<tr class='miss'><td>交互通道</td><td>§8 仅列 App/语音/小程序，无灯语/声音/按键的软件通道矩阵</td><td><span class='badge b-miss'>缺失</span></td><td>新增 §8.3 六通道软件服务矩阵 + 降级链</td><td class='p'>P0</td></tr>
+<tr class='miss'><td>按键定义</td><td>无按键事件到命令的映射与防误触逻辑</td><td><span class='badge b-miss'>缺失</span></td><td>新增 §8.5 按键事件映射表 + 去抖/门槛/二次确认</td><td class='p'>P0</td></tr>
+<tr class='miss'><td>灯语规范</td><td>硬件有 RGB 灯带，软件无灯语引擎、无优先级仲裁</td><td><span class='badge b-miss'>缺失</span></td><td>新增 §8.6 灯语引擎（状态→灯语映射 + P0–P5 优先级仲裁）</td><td class='p'>P0</td></tr>
+<tr class='miss'><td>灯语优先级</td><td>无优先级概念，多事件并发灯语会冲突</td><td><span class='badge b-miss'>缺失</span></td><td>§8.6 引入 6 级仲裁器（覆盖/抢占/回落）</td><td class='p'>P0</td></tr>
+<tr class='miss'><td>声音反馈</td><td>无声音调度，未区分安全提示与可关提示</td><td><span class='badge b-miss'>缺失</span></td><td>新增 §8.7 声音引擎（事件→音型 + 勿扰例外规则）</td><td class='p'>P1</td></tr>
+<tr class='miss'><td>状态机</td><td>§6.1 任务状态机 8 态（IDLE/MAPPING/CLEANING/AVOIDING/RELOCATING/RETURNING/DOCKING/CHARGING）与交互态不同步</td><td><span class='badge b-miss'>缺失</span></td><td>新增 §8.4 双状态机映射（任务态 ⇄ 交互态），新增 §10 接口 hmi.intent / hmi.state</td><td class='p'>P0</td></tr>
+<tr class='part'><td>App 信息架构</td><td>§8 只写'地图分区/禁区/定时'，无页面级规格、无长辈模式</td><td><span class='badge b-part'>部分缺失</span></td><td>§8.2 + §8.8 长辈模式软件逻辑；接口 app.parent_mode / app.fault_help</td><td class='p'>P1</td></tr>
+<tr class='part'><td>任务流程</td><td>§6 覆盖清扫主链，缺配网失败分支、老人求助、基站未复位分支</td><td><span class='badge b-part'>部分缺失</span></td><td>§8.9 任务流程的软件分支与兜底（超时/重试/二次确认）</td><td class='p'>P1</td></tr>
+<tr class='miss'><td>无障碍与老人</td><td>无长辈模式、无语音读屏、无白话故障文本</td><td><span class='badge b-miss'>缺失</span></td><td>新增 §8.8 长辈模式（三键简化/18pt/白话文案/语音引导）+ §8.7 读屏</td><td class='p'>P1</td></tr>
+<tr class='miss'><td>误触与安全</td><td>无童锁、无恢复出厂二次确认、无 8s 急停软件兜底</td><td><span class='badge b-miss'>缺失</span></td><td>§8.5 防误触逻辑 + §8.10 安全兜底（急停/复位/隐私硬关）</td><td class='p'>P0</td></tr>
+<tr class='miss'><td>可用性验证</td><td>§11 测试体系无 HMI 可用性测试层</td><td><span class='badge b-miss'>缺失</span></td><td>§11 新增 HMI 可用性测试 7 项 + 软件埋点</td><td class='p'>P1</td></tr>
+<tr class='part'><td>隐私硬开关</td><td>§9 有隐私数据处理，但无硬件静开关的软件联动与状态回显</td><td><span class='badge b-part'>部分缺失</span></td><td>新增 §8.10 隐私硬开关联动（GPIO 中断优先 + 状态灯 + App 回显）</td><td class='p'>P0</td></tr></tbody></table>
+</div>
+<div class="grid2">
+  <div class="card"><h2>双状态机映射（节选）</h2>
+    <table><thead><tr><th>任务态 L4</th><th></th><th>交互态 L6</th><th>灯语</th><th>说明</th></tr></thead>
+    <tbody><tr><td>IDLE（待机）</td><td class='arw'>⇄</td><td>IDLE 待机</td><td><span class='dot'></span>柔白常亮(低20%)</td><td>任务态结束→交互态回待机</td></tr>
+<tr><td>MAPPING（建图）</td><td class='arw'>⇄</td><td>CLEANING 清扫中（复用蓝灯）</td><td><span class='dot'></span>冷蓝常亮</td><td>建图对用户呈现为'工作中'</td></tr>
+<tr><td>CLEANING（清扫）</td><td class='arw'>⇄</td><td>CLEANING / SPOT 局部</td><td><span class='dot'></span>冷蓝常亮 / 慢呼吸</td><td>App 选区→SPOT 交互态</td></tr>
+<tr><td>AVOIDING（避障）</td><td class='arw'>⇄</td><td>CLEANING（不单独呈现）</td><td><span class='dot'></span>冷蓝常亮</td><td>避免灯语频繁抖动，聚合到清扫态</td></tr>
+<tr><td>RELOCATING（重定位）</td><td class='arw'>⇄</td><td>CLEANING + 灯语暂稳</td><td><span class='dot'></span>冷蓝常亮(不闪)</td><td>防止重定位误报为故障</td></tr>
+<tr><td>—（无对应任务态）</td><td class='arw'>⇄</td><td>PAUSED 暂停</td><td><span class='dot'></span>冷蓝快闪(0.5s)</td><td>新增：任务态挂起但保地图</td></tr>
+<tr><td>RETURNING（回充）</td><td class='arw'>⇄</td><td>RETURNING 回充</td><td><span class='dot'></span>暖橙呼吸(3s)</td><td>对齐</td></tr>
+<tr><td>DOCKING（基站养护）</td><td class='arw'>⇄</td><td>CHARGING / 基站维护提示</td><td><span class='dot'></span>暖橙呼吸 + 基站橙闪</td><td>耗材状态由 DockIOMgr 同步</td></tr>
+<tr><td>CHARGING（充电）</td><td class='arw'>⇄</td><td>CHARGING 充电</td><td><span class='dot'></span>暖橙呼吸→白常亮</td><td>充满触发 hmi.state=CHARGE_DONE</td></tr>
+<tr><td>FAULT（故障）</td><td class='arw'>⇄</td><td>FAULT 故障</td><td><span class='dot'></span>红快闪(一般)/急闪(严重)</td><td>分 P1/P0 两级，安全音不可关</td></tr>
+<tr><td>—（无对应任务态）</td><td class='arw'>⇄</td><td>PAIRING 配网</td><td><span class='dot'></span>青色呼吸(1.5s)</td><td>新增：配网态独立于任务态</td></tr>
+<tr><td>—（无对应任务态）</td><td class='arw'>⇄</td><td>DND 勿扰</td><td><span class='dot'></span>柔白微亮(5%)</td><td>新增：勿扰为叠加态，不改任务态</td></tr>
+<tr><td>—（无对应任务态）</td><td class='arw'>⇄</td><td>PRIVACY 硬静音</td><td><span class='dot'></span>灯全灭</td><td>新增：硬件优先，软件只回显不覆盖</td></tr></tbody></table>
+  </div>
+  <div class="card"><h2>灯语引擎 · 优先级仲裁</h2>
+    <div class="note">P0 严重故障 &gt; P1 一般故障/硬静音 &gt; P2 配网/摄像头 &gt; P3 暂停/回充/低电 &gt; P4 清扫 &gt; P5 待机；高优先级抢占，退出后回落，P0 不可抢占。</div>
+    <table><thead><tr><th>场景</th><th>颜色</th><th>节奏</th><th>优先级</th><th>抢占/退出</th></tr></thead>
+    <tbody><tr><td>待机</td><td>柔白</td><td>常亮</td><td><span class='pri pri-p5'>P5</span></td><td>可被任意态覆盖；启动清扫退出</td></tr>
+<tr><td>清扫中</td><td>冷蓝</td><td>常亮</td><td><span class='pri pri-p4'>P4</span></td><td>被暂停/回充/故障抢占</td></tr>
+<tr><td>局部清扫</td><td>冷蓝</td><td>慢呼吸2s</td><td><span class='pri pri-p4'>P4</span></td><td>完成/中断退出</td></tr>
+<tr><td>暂停</td><td>冷蓝</td><td>快闪0.5s</td><td><span class='pri pri-p3'>P3</span></td><td>短按续扫回落 P4</td></tr>
+<tr><td>回充中</td><td>暖橙</td><td>呼吸3s</td><td><span class='pri pri-p3'>P3</span></td><td>到桩转 CHARGING</td></tr>
+<tr><td>充满</td><td>柔白</td><td>高亮100%→3s转低</td><td><span class='pri pri-p5'>P5</span></td><td>3s 后回落待机</td></tr>
+<tr><td>配网中</td><td>青色</td><td>呼吸1.5s</td><td><span class='pri pri-p2'>P2</span></td><td>配网成功回落 P5 / 超时转双闪</td></tr>
+<tr><td>配网失败</td><td>青色</td><td>双闪0.3s</td><td><span class='pri pri-p2'>P2</span></td><td>重试/退出</td></tr>
+<tr><td>故障-一般</td><td>警示红</td><td>快闪0.5s</td><td><span class='pri pri-p1'>P1</span></td><td>覆盖清扫/待机；恢复后回落</td></tr>
+<tr><td>故障-严重</td><td>警示红</td><td>急闪0.2s+持续</td><td><span class='pri pri-p0'>P0</span></td><td>覆盖一切，不可被抢占；排除+长按复位</td></tr>
+<tr><td>电量低</td><td>暖橙</td><td>闪3次回原态</td><td><span class='pri pri-p3'>P3</span></td><td>回充开始退出</td></tr>
+<tr><td>勿扰/静音</td><td>柔白</td><td>微亮</td><td><span class='pri pri-p5'>P5</span></td><td>故障强制出声例外</td></tr>
+<tr><td>摄像头工作</td><td>独立白点</td><td>常亮</td><td><span class='pri pri-p2'>P2</span></td><td>关机/硬关熄灭</td></tr>
+<tr><td>硬静音</td><td>—</td><td>全灭</td><td><span class='pri pri-p1'>P1</span></td><td>物理开关控制，软件只回显</td></tr></tbody></table>
+  </div>
+</div>
+<div class="card">
+  <h2>交付对齐</h2>
+  <p class="mini">说明文档《LR-8软件设计说明.md》已升级 v1.1 并追加 §8A（12 小节）；规格表《LR-8_软件设计规格表.xlsx》在原 7 表基础上新增 ⑧HMI对齐查漏补缺 / ⑨交互服务矩阵 / ⑩双状态机映射 / ⑪灯语声音引擎 / ⑫按键安全长辈模式 / ⑬新增接口与HMI测试 共 6 表。</p>
+</div>
+<footer>查漏补缺补充件，所有条目须经样机联调与可用性测试验证后冻结。 ｜ AIGC 辅助生成，非量产验证或法律意见</footer>
+</div></body></html>
